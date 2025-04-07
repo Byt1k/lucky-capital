@@ -1,0 +1,17 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    > button {
+        max-width: max-content;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .form {
+        > button {
+            max-width: 100%;
+        }
+    }
+}

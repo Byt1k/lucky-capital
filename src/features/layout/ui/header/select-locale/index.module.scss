@@ -1,0 +1,48 @@
+.dropdown {
+    margin-left: auto;
+    position: relative;
+    z-index: 101;
+
+    img {
+        min-width: 24px;
+        width: 24px;
+        object-fit: contain;
+    }
+
+    .value {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+
+        svg {
+            transition: all 0.2s ease;
+        }
+    }
+
+    .item {
+        padding: 4px 8px;
+        cursor: pointer;
+    }
+
+    .menu {
+        position: absolute;
+        top: 100%;
+        background-color: var(--color-main-1);
+        width: 100%;
+        display: none;
+        flex-direction: column;
+    }
+
+    &.opened {
+        .value {
+            svg {
+                transform: rotate(180deg);
+            }
+        }
+
+        .menu {
+            display: flex;
+        }
+    }
+}

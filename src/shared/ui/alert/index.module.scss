@@ -1,0 +1,44 @@
+@use '../../lib/fonts';
+
+.alert {
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    @include fonts.font-14-medium;
+
+    > svg {
+        min-width: 16px;
+    }
+
+    .close {
+        margin-left: auto;
+    }
+
+    &.info {
+        border: 1px solid #a5bfff;
+        color: #1242b8;
+        background-color: #dfe8ff;
+
+        > svg,
+        .close svg {
+            path {
+                stroke: #1242b8;
+            }
+        }
+    }
+
+    &.warning {
+        border: 1px solid var(--color-warning-4);
+        color: var(--color-warning-4);
+        background-color: var(--color-warning-3);
+
+        > svg,
+        .close svg {
+            path {
+                stroke: var(--color-warning-4);
+            }
+        }
+    }
+}

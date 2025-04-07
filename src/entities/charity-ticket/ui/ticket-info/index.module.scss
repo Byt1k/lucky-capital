@@ -1,0 +1,9 @@
+@use '@/shared/lib/fonts';
+
+.wrapper {
+    > p {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+        white-space: pre-wrap;
+    }
+}

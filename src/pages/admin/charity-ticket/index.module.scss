@@ -1,0 +1,25 @@
+@use '@/shared/lib/fonts';
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+@media screen and (max-width: 1200px) {
+    .grid {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .title {
+        margin-top: 12px;
+    }
+
+    .grid {
+        margin-top: 20px;
+    }
+}

@@ -1,0 +1,39 @@
+@use '../../lib/fonts';
+
+.input {
+    width: 100%;
+    height: 49px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 8px;
+    background-color: var(--color-additional-1);
+    color: var(--color-main-3);
+    @include fonts.font-14-medium;
+
+    .value {
+        overflow: hidden;
+        white-space: nowrap;
+        max-width: 100%;
+
+        &.showReplacer {
+            position: relative;
+
+            &:after {
+                content: '...';
+                width: max-content;
+                height: 100%;
+                background-color: var(--color-additional-1);
+                position: absolute;
+                right: 0;
+            }
+        }
+    }
+
+    svg path {
+        stroke: var(--color-main-3);
+    }
+}

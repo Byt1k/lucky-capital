@@ -1,0 +1,48 @@
+.switcher {
+    position: relative;
+    background-color: var(--color-main-1);
+    padding: 5px;
+
+    .value {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+
+        > svg {
+            transition: all 0.2s ease;
+        }
+    }
+
+    .dropdown {
+        background-color: var(--color-main-1);
+        position: absolute;
+        z-index: 1;
+        top: calc(100% + 8px);
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        min-width: min-content;
+
+        > * {
+            cursor: pointer;
+        }
+    }
+
+    &.active {
+        .value {
+            > svg {
+                transform: rotate(180deg);
+            }
+        }
+
+        .dropdown {
+            display: flex;
+        }
+    }
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+}

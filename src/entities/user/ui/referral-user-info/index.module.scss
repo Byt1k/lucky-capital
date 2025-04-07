@@ -1,0 +1,65 @@
+@use '@/shared/lib/fonts';
+
+.wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: var(--color-main-1);
+
+    .info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        span {
+            @include fonts.font-12-medium;
+            color: var(--color-additional-2);
+        }
+
+        p {
+            @include fonts.font-14-semibold;
+        }
+    }
+
+    .userInfo {
+        display: flex;
+        gap: 20px;
+
+        .icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background-color: var(--color-additional-1);
+        }
+
+        .separator {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--color-main-2);
+        }
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .wrapper {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+
+        .userInfo {
+            grid-column: span 2;
+        }
+    }
+}

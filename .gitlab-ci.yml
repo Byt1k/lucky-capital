@@ -1,0 +1,93 @@
+stages:
+  - build
+  - tests
+  - deploy-staging-app
+  - deploy-production-app
+
+variables:
+  BUILD_DIR: build/
+  STAGED_BRANCH: dev
+  PRODUCTION_BRANCH: main
+
+build:
+  image: node:16-alpine
+  stage: build
+  script:
+    - echo "Building app"
+    # - npm install
+    # - npm run build:dev
+    # - npm run build:staging
+    # - npm run build:prod
+    # - npm test
+  artifacts:
+    paths:
+      - $BUILD_DIR
+  tags:
+    - linux-nodejs
+
+tests:
+  image: node:16-alpine
+  stage: tests
+  script:
+    - echo "Running tests"
+  tags:
+    - linux-nodejs
+
+deploy-staging-app:
+  stage: deploy-staging-app
+  environment: staging
+  before_script:
+    - apt update && apt install -y openssh-client
+  script:
+    - echo "Deploying app to staging server"
+    - mkdir -p ~/.ssh
+    - chmod 600 $ID_RSA
+    - echo "Deploying login theme"
+    - chmod +x ./deploy-theme.sh
+    - ./deploy-theme.sh $SERVER_IP $SERVER_USER $ID_RSA "staging"
+    - echo "Deploying app"
+    - ssh -o StrictHostKeyChecking=no -i $ID_RSA $SERVER_USER@$SERVER_IP "
+        cd /var/www/react-staged &&
+        git fetch origin &&
+        git reset --hard origin/$STAGED_BRANCH &&
+        npm install &&
+        npm run build:staging &&
+        pm2 delete react-staged || true &&
+        pm2 start npx --name \"react-staged\" -- vite preview --host 0.0.0.0 --port 5005 &&
+        pm2 save
+      "
+  only:
+    - dev
+  tags:
+    - linux-nodejs
+  needs: [tests]
+
+deploy-production-app:
+  stage: deploy-production-app
+  environment: production
+  before_script:
+    - apt update && apt install -y openssh-client
+  script:
+    - echo "Deploying app to production server"
+    - mkdir -p ~/.ssh
+    - chmod 600 $ID_RSA
+    - echo "Deploying login theme"
+    - chmod +x ./deploy-theme.sh
+    - ./deploy-theme.sh $SERVER_IP $SERVER_USER $ID_RSA "production"
+    - echo "Deploying app"
+    - ssh -o StrictHostKeyChecking=no -i $ID_RSA $SERVER_USER@$SERVER_IP "
+        cd /var/www/react-production &&
+        git fetch origin &&
+        git reset --hard origin/$PRODUCTION_BRANCH &&
+        npm install &&
+        npm run build:prod
+        pm2 delete react-production || true &&
+        pm2 start npx --name \"react-production\" -- vite preview --host 0.0.0.0 --port 5000 &&
+        pm2 save
+      "
+  only:
+    - main
+  when: manual
+  tags:
+    - linux-nodejs
+  needs: [tests]

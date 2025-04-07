@@ -1,0 +1,57 @@
+@use '@/shared/lib/fonts';
+@use '@/shared/lib/animation';
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.3s;
+
+    .description {
+        @include fonts.font-14-regular;
+        margin: 12px 0 28px 0;
+        color: var(--color-additional-2);
+        text-align: center;
+    }
+
+    .alert {
+        margin-bottom: 28px;
+    }
+
+    .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        width: 100%;
+        margin: 28px 0;
+
+        .fullWidth {
+            grid-column: span 2;
+        }
+
+        button {
+            width: 100%;
+        }
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .wrapper {
+        .actions:not(.action_noMobileReverse) {
+            display: flex;
+            flex-direction: column;
+
+            > *:first-child {
+                order: 2;
+            }
+
+            > *:nth-child(2) {
+                order: 1;
+            }
+
+            > * {
+                order: 3;
+            }
+        }
+    }
+}

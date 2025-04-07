@@ -1,0 +1,9 @@
+@media screen and (max-width: 1200px) {
+    .actionColumn {
+        grid-column: span 2;
+
+        button {
+            width: 100%;
+        }
+    }
+}

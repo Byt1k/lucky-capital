@@ -1,0 +1,20 @@
+@use "../../lib/fonts";
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include fonts.font-10-regular;
+    background-color: var(--color-main-3);
+    color: var(--color-main-1);
+    padding: 4px;
+    border-radius: 10px;
+    min-width: 16px;
+    height: 16px;
+  }
+}

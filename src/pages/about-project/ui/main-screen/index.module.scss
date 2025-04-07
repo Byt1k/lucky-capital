@@ -1,0 +1,159 @@
+@use '@/shared/lib/fonts';
+
+.main {
+    background: url('/about-project/main-bg.jpg') no-repeat center center /
+        cover;
+    position: relative;
+    color: var(--color-main-1);
+    height: 700px;
+    border-radius: 40px;
+    padding-left: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 40px;
+
+    h1 {
+        max-width: 395px;
+    }
+
+    > p {
+        @include fonts.font-14-medium;
+        max-width: 480px;
+        margin: 32px 0;
+    }
+
+    .btn {
+        max-width: max-content;
+        margin-bottom: 27px;
+        background-color: var(--color-main-1);
+        color: var(--color-main-3);
+    }
+
+    .extra {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .avatars {
+            display: flex;
+
+            img {
+                width: 44px;
+                height: 44px;
+                flex-shrink: 0;
+                flex-grow: 0;
+                border-radius: 50%;
+                border: 1px solid var(--color-main-1);
+
+                &:not(:first-child) {
+                    margin-left: -20px;
+                }
+            }
+        }
+
+        .note {
+            p {
+                @include fonts.font-12-regular;
+            }
+        }
+    }
+
+    .images {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+
+        .left {
+            width: 250px;
+            position: absolute;
+            bottom: 110px;
+            left: -50px;
+            height: auto;
+            object-fit: fill;
+        }
+
+        .middle {
+            z-index: 1;
+            width: 580px;
+        }
+
+        .right {
+            position: absolute;
+            top: 45px;
+            right: 100px;
+            width: 250px;
+        }
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .main {
+        height: auto;
+        padding: 50px;
+
+        > p {
+            max-width: max-content;
+        }
+
+        .images {
+            display: none;
+        }
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .main {
+        padding: 35px;
+        margin-top: 20px;
+
+        h1 {
+            max-width: 100%;
+        }
+
+        > p {
+            margin: 16px 0;
+            @include fonts.font-12-medium;
+        }
+
+        .extra {
+            .avatars {
+                img {
+                    width: 32px;
+                    height: 32px;
+
+                    &:not(:first-child) {
+                        margin-left: -16px;
+                    }
+                }
+            }
+        }
+
+        .images {
+            display: block;
+            position: relative;
+            margin: 40px 0 0;
+            width: 100%;
+
+            .left {
+                left: 0;
+                bottom: 60px;
+                max-width: 110px;
+            }
+
+            .middle {
+                margin-bottom: -40px;
+                margin-left: auto;
+                margin-right: -40px;
+                width: 260px;
+                max-width: 100%;
+            }
+
+            .right {
+                max-width: 155px;
+                top: -12px;
+                right: -12px;
+            }
+        }
+    }
+}

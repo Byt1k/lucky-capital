@@ -1,0 +1,14 @@
+@use "../../lib/fonts";
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+
+  > p {
+    @include fonts.font-14-regular;
+    margin: 12px 0 28px 0;
+    color: var(--color-additional-2);
+    text-align: center;
+  }
+}

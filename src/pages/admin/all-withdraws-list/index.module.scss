@@ -1,0 +1,32 @@
+.wrapper {
+    margin-top: 28px;
+}
+
+.filter {
+    display: flex;
+    gap: 12px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media screen and (max-width: 767px) {
+    .title {
+        margin-top: 12px;
+    }
+
+    .wrapper {
+        margin-top: 20px;
+    }
+
+    .filter {
+        flex-direction: column;
+
+        > * {
+            max-width: 100%;
+        }
+    }
+}

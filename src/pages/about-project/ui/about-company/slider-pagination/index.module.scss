@@ -1,0 +1,136 @@
+@use '@/shared/lib/fonts';
+@use '@/shared/lib/animation';
+
+.pagination {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+
+    .item {
+        position: relative;
+
+        .btn {
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            padding: 0;
+            background-color: transparent;
+        }
+
+        .navigationBtn {
+            display: none;
+
+            &:first-child svg {
+                transform: rotate(90deg);
+            }
+
+            &:last-child svg {
+                transform: rotate(-90deg);
+            }
+        }
+
+        .title {
+            background: var(--color-main-1);
+            border: 1px solid var(--color-additional-1);
+            box-shadow: 0 0 24px 0 #4b9df621;
+            border-radius: 8px;
+            padding: 20px 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+
+            .number {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                border-radius: 8px;
+                background-color: var(--color-additional-1);
+                font-size: 10px;
+                font-weight: 700;
+                color: var(--color-main-3);
+            }
+        }
+
+        .content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.2s ease;
+
+            > div {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                span {
+                    color: var(--color-additional-2);
+                    @include fonts.font-10-medium;
+                }
+
+                p {
+                    font-size: 14px;
+                    font-weight: 700;
+                    margin: 4px 0 16px;
+                }
+            }
+        }
+
+        &.active {
+            .content {
+                max-height: 140px;
+                padding: 20px 0;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .pagination {
+        width: 100%;
+
+        .item {
+            .navigationBtn {
+                display: flex;
+            }
+
+            .title {
+                background: none;
+                border: none;
+                box-shadow: none;
+                padding-bottom: 0;
+                gap: 12px;
+
+                .number {
+                    display: none;
+                }
+
+                p {
+                    margin: 0 auto;
+                    text-align: center;
+                }
+            }
+
+            .content {
+                max-height: max-content !important;
+                padding: 0;
+            }
+
+            .title > p,
+            .content {
+                animation: fadeIn 0.3s;
+            }
+
+            &:not(&.active) {
+                display: none;
+            }
+        }
+    }
+}

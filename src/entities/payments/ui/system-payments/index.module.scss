@@ -1,0 +1,17 @@
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pagination {
+    margin-left: auto;
+}
+
+@media screen and (max-width: 767px) {
+    .filter {
+        > * {
+            max-width: 100%;
+        }
+    }
+}

@@ -1,0 +1,15 @@
+@use '@/shared/lib/fonts';
+
+.signIn {
+    width: 100%;
+
+    p {
+        @include fonts.font-14-regular;
+        margin-bottom: 12px;
+        text-align: center;
+    }
+
+    button {
+        width: 100%;
+    }
+}

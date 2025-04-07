@@ -1,0 +1,99 @@
+@use '../../lib/fonts';
+
+.wrapper {
+    display: flex;
+    gap: 8px;
+
+    .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 4px;
+        border: 1px solid var(--color-additional-6);
+        transition: all 0.2s ease;
+        @include fonts.font-14-regular;
+
+        &.active,
+        &:hover:not(:disabled):not(.step) {
+            background-color: var(--color-main-3);
+            color: var(--color-main-1);
+        }
+
+        &:disabled {
+            cursor: auto;
+        }
+
+        &.step {
+            background-color: var(--color-additional-1);
+
+            &:first-child svg {
+                transform: rotate(90deg);
+            }
+
+            &:last-child svg {
+                transform: rotate(-90deg);
+            }
+
+            svg path {
+                stroke: var(--color-main-2);
+            }
+        }
+    }
+}
+
+.rowsCountSelectWrapper {
+    display: flex;
+    align-items: flex-start;
+    @include fonts.font-16-medium();
+
+    > label {
+        color: var(--color-additional-2);
+        margin-top: 3px;
+    }
+
+    .select {
+        background-color: var(--color-main-1);
+        position: relative;
+
+        .value {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 70px;
+            cursor: pointer;
+            padding: 5px 10px;
+
+            button svg {
+                transition: transform 0.2s ease;
+            }
+        }
+
+        .dropdown {
+            background-color: inherit;
+            position: absolute;
+            top: 100%;
+            display: none;
+
+            .item {
+                padding: 2px 10px;
+                cursor: pointer;
+
+                &:not(&.selected) {
+                    color: var(--color-additional-2);
+                }
+            }
+        }
+
+        &.active {
+            .value button svg {
+                transform: rotate(180deg);
+            }
+
+            .dropdown {
+                display: block;
+            }
+        }
+    }
+}

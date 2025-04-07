@@ -1,0 +1,73 @@
+@mixin font($fz, $lh, $fw: 400) {
+    font-size: $fz;
+    line-height: $lh;
+    font-weight: $fw;
+}
+
+@mixin font-20-semibold {
+    @include font(20px, 24px, 600);
+}
+
+@mixin font-20-medium {
+    @include font(20px, 24px, 500);
+}
+
+@mixin font-20-regular {
+    @include font(20px, 24px);
+}
+
+@mixin font-18-medium {
+    @include font(18px, 22px, 500);
+}
+
+@mixin font-18-regular {
+    @include font(18px, 22px);
+}
+
+@mixin font-16-medium {
+    @include font(16px, 20px, 500);
+}
+
+@mixin font-16-regular {
+    @include font(16px, 20px);
+}
+
+@mixin font-14-semibold {
+    @include font(14px, 17px, 600);
+}
+
+@mixin font-14-medium {
+    @include font(14px, 17px, 500);
+}
+
+@mixin font-14-regular {
+    @include font(14px, 17px);
+}
+
+@mixin font-12-semibold {
+    @include font(12px, 15px, 600);
+}
+
+@mixin font-12-medium {
+    @include font(12px, 15px, 500);
+}
+
+@mixin font-12-regular {
+    @include font(12px, 15px);
+}
+
+@mixin font-10-medium {
+    @include font(10px, 12px, 500);
+}
+
+@mixin font-10-regular {
+    @include font(10px, 12px);
+}
+
+@mixin font-8-medium {
+    @include font(8px, 10px, 500);
+}
+
+@mixin font-8-regular {
+    @include font(8px, 10px);
+}

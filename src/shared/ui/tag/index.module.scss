@@ -1,0 +1,34 @@
+@use '../../lib/fonts';
+
+.tag {
+    @include fonts.font-12-semibold;
+    padding: 6px 16px;
+    border-radius: 4px;
+    max-width: max-content;
+    white-space: nowrap;
+
+    &.info {
+        background-color: #e2e7ee;
+        color: #696f87;
+    }
+
+    &.progress {
+        background-color: #eff5ff;
+        color: #316cfe;
+    }
+
+    &.success {
+        background-color: #effff4;
+        color: #0fae19;
+    }
+
+    &.danger {
+        background-color: #ffefef;
+        color: #f41f1f;
+    }
+
+    &.dark {
+        background-color: #515151;
+        color: #dbdbdb;
+    }
+}

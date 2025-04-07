@@ -1,0 +1,52 @@
+@use '@/shared/lib/fonts';
+@use '@/shared/lib/animation.scss';
+
+.wrapper {
+    width: 100%;
+}
+
+.navigation {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+
+    .item {
+        color: var(--color-main-3);
+        @include fonts.font-10-medium;
+        display: flex;
+        justify-content: center;
+        padding-bottom: 8px;
+        width: 100%;
+        position: relative;
+        transition: all 0.2s ease;
+        margin-bottom: 12px;
+
+        span {
+            transition: inherit;
+            opacity: 0;
+        }
+
+        &::after {
+            content: '';
+            width: 100%;
+            height: 4px;
+            border-radius: 10px;
+            background-color: var(--color-additional-1);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        &.done {
+            &::after {
+                background-color: var(--color-main-3);
+            }
+        }
+
+        &.current {
+            span {
+                opacity: 1;
+            }
+        }
+    }
+}

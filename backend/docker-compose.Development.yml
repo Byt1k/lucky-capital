@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:  
+  # PostgreSQL database for the application
+  postgres:
+    image: postgres:16.0
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_1:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # PostgreSQL database for Keycloak
+  keycloak-db:
+    image: postgres:16.0
+    environment:
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+      POSTGRES_DB: keycloak
+    ports:
+      - "5433:5432"
+    volumes:
+      - keycloak_db_data_1:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Keycloak server for authentication and authorization
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    container_name: keycloak
+    command: start-dev --import-realm
+    environment:
+      - KEYCLOAK_ADMIN=admin@test.com
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - DB_VENDOR=postgres
+      - DB_ADDR=keycloak-db
+      - DB_DATABASE=keycloak
+      - DB_USER=keycloak
+      - DB_PASSWORD=keycloak
+    volumes:
+      - keycloak_data_1:/opt/keycloak/data
+      - ./keycloak-realm.json:/opt/keycloak/data/import/realm.json
+    ports:
+      - "8080:8080"
+    depends_on:
+      - keycloak-db
+    restart: unless-stopped
+
+  # Logging and monitoring with Seq
+  seq:
+    image: datalust/seq:2024
+    ports:
+      - "5341:80"
+    environment:
+      - ACCEPT_EULA=Y
+    volumes:
+      - seq-data_1:/data
+    restart: unless-stopped
+
+  # MailHog for email testing
+  mailhog:
+    image: mailhog/mailhog:v1.0.0
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped
+      
+volumes:
+  postgres_data_1:
+  keycloak_db_data_1:
+  keycloak_data_1:
+  seq-data_1:

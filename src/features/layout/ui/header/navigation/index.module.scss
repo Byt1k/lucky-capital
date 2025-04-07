@@ -1,0 +1,22 @@
+@use '@/shared/lib/fonts';
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    .item {
+        @include fonts.font-14-medium;
+        color: var(--color-additional-2);
+        transition: all 0.2s ease;
+
+        &.active {
+            font-weight: 600;
+            color: var(--color-main-2);
+        }
+
+        &:hover {
+            color: var(--color-main-2);
+        }
+    }
+}

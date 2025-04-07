@@ -1,0 +1,34 @@
+@use '../../lib/fonts';
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 12px;
+
+    > * {
+        @include fonts.font-10-medium;
+
+        &:not(:last-child) {
+            color: var(--color-additional-2);
+            position: relative;
+
+            &::after {
+                content: '/';
+                position: absolute;
+                right: -12px;
+            }
+        }
+
+        &:last-child {
+            pointer-events: none;
+        }
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .breadcrumbs {
+        margin-bottom: 0;
+    }
+}

@@ -1,0 +1,19 @@
+@use '@/shared/lib/fonts';
+
+.description {
+    @include fonts.font-12-medium;
+    color: var(--color-additional-5);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 12px;
+}
+
+@media screen and (max-width: 767px) {
+    .grid {
+        display: flex;
+        flex-direction: column;
+    }
+}
