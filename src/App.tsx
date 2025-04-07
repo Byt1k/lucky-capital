@@ -29,14 +29,13 @@ import AdminCharityPage from '@/pages/admin/charity-list'
 import AdminCharityTicketPage from '@/pages/admin/charity-ticket'
 import { MyReferralsListPage } from '@/pages/user/referrals-list'
 import AccountEditorPage from '@/pages/admin/account-editor'
-import { useTranslation } from '@/shared/lib/translations'
 import { changeLocale } from '@/store/slices/locale'
 import { useAppDispatch } from '@/store/hooks'
 import ManualTopUpBalancePage from '@/pages/user/manual-top-up-balance'
+import Preloader from '@/shared/ui/preloader'
 
 const App = () => {
     const dispatch = useAppDispatch()
-    const { t } = useTranslation()
     const [currentUser, setCurrentUser] = useState<UserEntity | null>(null)
     const [isFetching, setIsFetching] = useState(true)
 
@@ -55,7 +54,7 @@ const App = () => {
     }, [initialized])
 
     if (isFetching) {
-        return <p>{t('common.loading')}...</p>
+        return <Preloader className="w-scren h-screen" />
     }
 
     return (

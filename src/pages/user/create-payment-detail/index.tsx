@@ -31,6 +31,7 @@ interface FormState {
     bankCountry: string
     bankCardNumber: string
     bankCardholderName: string
+    phone: string
     // crypto
     cryptoWalletAddress: string
     cryptoCurrency: CryptoCurrency
@@ -58,6 +59,7 @@ const CreatePaymentDetailPage = () => {
             bankCountry: '',
             bankCardNumber: '',
             bankCardholderName: '',
+            phone: '',
             cryptoWalletAddress: '',
             cryptoCurrency: 'Usdt',
             cryptoBlockchain: 'Trc20',
@@ -106,6 +108,7 @@ const CreatePaymentDetailPage = () => {
                         Name: formState.bankCardholderName,
                         Country: formState.bankCountry,
                         BankName: formState.bankName,
+                        Phone: formState.phone,
                     },
                 })
             }
@@ -209,6 +212,13 @@ const CreatePaymentDetailPage = () => {
                                 changeFormState('bankCardholderName', v)
                             }
                             required
+                        />
+                        <Input
+                            label={t('payment-details.input-phone-number')}
+                            value={formState.phone}
+                            onChange={v =>
+                                changeFormState('phone', v)
+                            }
                             errorMessage={stringifyErrors}
                         />
                     </>

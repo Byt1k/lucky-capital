@@ -24,7 +24,7 @@ const UserTransactionsHistoryPage = () => {
     const transactions = usePaginationRequest(getMyTransactions, {
         params: {
             from: dateToTicksUTC(transactionsDate.startDate),
-            to: dateToTicksUTC(transactionsDate.endDate, true),
+            to: dateToTicksUTC(transactionsDate.endDate, { inclusive: true }),
             transactionTypes: transactionsTypes.map(
                 opt => opt.value,
             ) as TransactionType[],

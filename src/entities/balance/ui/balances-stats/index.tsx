@@ -8,6 +8,7 @@ import {
 import AssociationList, {
     AssociationListType,
 } from '@/shared/ui/association-list'
+import Preloader from '@/shared/ui/preloader'
 
 export const BalancesStats = React.memo(() => {
     const { t } = useTranslation()
@@ -22,7 +23,7 @@ export const BalancesStats = React.memo(() => {
     }, [])
 
     if (isPending) {
-        return `${t('common.loading')}...`
+        return <Preloader />
     }
 
     if (!balancesStats) return null

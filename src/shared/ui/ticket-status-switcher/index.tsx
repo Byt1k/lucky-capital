@@ -63,7 +63,7 @@ export const TicketStatusSwitcher: React.FC<Props> = ({
                     className={s.value}
                     onClick={() => setActive(prev => !prev)}
                 >
-                    <TicketStatusTag status={current} />
+                    <TicketStatusTag status={current} className={s.tag} />
                     {svgIcons.dropdownArrow}
                 </div>
                 <div className={s.dropdown}>
@@ -75,6 +75,7 @@ export const TicketStatusSwitcher: React.FC<Props> = ({
                                 setSelectedStatus(status)
                                 setIsConfirm(true)
                             }}
+                            className={s.tag}
                         />
                     ))}
                 </div>

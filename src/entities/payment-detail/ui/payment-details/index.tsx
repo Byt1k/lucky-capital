@@ -13,10 +13,11 @@ import Button from '@/shared/ui/button'
 import { svgIcons } from '@/shared/lib/svgIcons'
 import { getPaymentDetailsList } from '../../api/get-payment-details-list'
 import { deletePaymentDetails } from '../../api/delete-payment-detail'
-import { parsePaymentDetail, PaymentDetail } from '../../model/domain'
+import { PaymentDetail } from '../../model/domain'
 import ModuleLayout from '@/shared/ui/module-layout'
 import { toast } from 'react-toastify'
 import PopupConfirm from '@/shared/ui/popup-confirm'
+import Preloader from '@/shared/ui/preloader'
 
 export const PaymentDetails: React.FC<Props> = ({ className }) => {
     const { t } = useTranslation()
@@ -50,13 +51,15 @@ export const PaymentDetails: React.FC<Props> = ({ className }) => {
         })
     }, [])
 
+    if (isPending) {
+        return <Preloader />
+    }
+
     return (
         <ModuleLayout className={className}>
             <h3>{t('user.payment-details')}</h3>
             <div className={s.grid}>
-                {isPending ? (
-                    <p>{t('common.loading')}</p>
-                ) : optimisticList.length ? (
+                {optimisticList.length ? (
                     optimisticList.map(item => (
                         <PaymentDetailsItem
                             key={item.id}

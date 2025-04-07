@@ -31,7 +31,11 @@ export const PaymentsModule = React.memo(() => {
     const [balanceName, setBalanceName] = useState<SystemBalanceType>('Income')
 
     const data = usePaginationRequest(getSystemPayments, {
-        params: { balanceName },
+        params: {
+            balanceName,
+            showFinished: true,
+            sortDateDesc: true,
+        },
     })
 
     const [needRefresh, setNeedRefresh] = useState<SystemBalanceType | null>(

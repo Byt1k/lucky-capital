@@ -19,4 +19,6 @@ interface Params {
     balanceName: SystemBalanceType
     startFrom?: number
     startTo?: number
+    showFinished?: boolean
+    sortDateDesc?: boolean
 }

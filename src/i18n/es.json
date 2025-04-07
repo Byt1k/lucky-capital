@@ -413,6 +413,8 @@
         "input-card-number": "Introduce el número de tarjeta",
         "input-cardholder-name": "Introduce el nombre del titular de la tarjeta",
         "cardholder": "Nombre del titular de la tarjeta",
+        "input-phone-number": "Ingrese el número de teléfono (opcional)",
+        "phone-number": "Número de teléfono",
         "no-payment-details": "No hay detalles de pago guardados",
         "need-payment-details": "Añade detalles de pago",
         "need-payment-details-description": "Para crear una solicitud de retiro, debes proporcionar tus detalles de pago (a dónde transferir el dinero)",

@@ -35,7 +35,7 @@ const AllWithdrawalsPage = () => {
         params: {
             status: selectedStatus,
             from: dateToTicksUTC(period.startDate),
-            to: dateToTicksUTC(period.endDate, true),
+            to: dateToTicksUTC(period.endDate, { inclusive: true }),
         },
     })
 

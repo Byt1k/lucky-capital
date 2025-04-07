@@ -26,7 +26,7 @@ const AdminTransactionsHistoryPage = () => {
     const transactions = usePaginationRequest(getTransactionsList, {
         params: {
             from: dateToTicksUTC(transactionsDate.startDate),
-            to: dateToTicksUTC(transactionsDate.endDate, true),
+            to: dateToTicksUTC(transactionsDate.endDate, { inclusive: true }),
             transactionTypes: transactionTypes.map(
                 opt => opt.value,
             ) as TransactionType[],
@@ -46,7 +46,7 @@ const AdminTransactionsHistoryPage = () => {
     const payments = usePaginationRequest(getPaymentsList, {
         params: {
             from: dateToTicksUTC(paymentsDate.startDate),
-            to: dateToTicksUTC(paymentsDate.endDate, true),
+            to: dateToTicksUTC(paymentsDate.endDate, { inclusive: true }),
             searchTerm: debouncePaymentsSearchTerm,
         },
     })

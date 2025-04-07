@@ -8,6 +8,7 @@ import ModuleLayout from '@/shared/ui/module-layout'
 import { UserEntity } from '@/entities/user'
 import { getAccountsItem } from '@/entities/user'
 import { AccountEditorForm } from './ui/form'
+import Preloader from '@/shared/ui/preloader'
 
 const AccountEditorPage = () => {
     const { t } = useTranslation()
@@ -59,7 +60,7 @@ const AccountEditorPage = () => {
     }, [t, user])
 
     if (isPending) {
-        return `${t('common.loading')}...`
+        return <Preloader />
     }
 
     if (isUserNotFound) {

@@ -7,6 +7,7 @@ import s from './index.module.scss'
 import { CreateCharityTicketForm } from './ui/form'
 import { CreateCharityTicketConfirm } from './ui/confirm'
 import { canCreateCharityTicket } from '@/entities/charity-ticket'
+import Preloader from '@/shared/ui/preloader'
 
 export interface FormState {
     title: string
@@ -32,7 +33,7 @@ const CreateCharityTicketPage = () => {
     }, [])
 
     if (canCreate === undefined) {
-        return `${t('common.loading')}...`
+        return <Preloader />
     }
 
     if (!canCreate) {

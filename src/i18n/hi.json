@@ -413,6 +413,8 @@
         "input-card-number": "कार्ड नंबर दर्ज करें",
         "input-cardholder-name": "कार्डधारक का नाम दर्ज करें",
         "cardholder": "कार्डधारक का नाम",
+        "input-phone-number": "फोन नंबर दर्ज करें (वैकल्पिक)",
+        "phone-number": "फ़ोन नंबर",
         "no-payment-details": "कोई भुगतान विवरण नहीं है",
         "need-payment-details": "विवरण जोड़ें",
         "need-payment-details-description": "निकासी आवेदन बनाने के लिए, आपको अपना भुगतान विवरण देना होगा (जहां पैसे ट्रांसफर करने हैं)",

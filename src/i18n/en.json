@@ -413,6 +413,8 @@
         "input-card-number": "Enter card number",
         "input-cardholder-name": "Enter cardholder's name",
         "cardholder": "Cardholder's name",
+        "input-phone-number": "Enter phone number (optional)",
+        "phone-number": "Phone number",
         "no-payment-details": "No saved payment details",
         "need-payment-details": "Add details",
         "need-payment-details-description": "To create a withdrawal request, you need to provide your payment details (where to transfer the money)",

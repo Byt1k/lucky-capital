@@ -11,11 +11,16 @@ import {
     updateWithdrawTicketStatus,
 } from '@/entities/withdrawal-ticket'
 import TicketStatusModule from '@/shared/ui/ticket-status-module'
+import Preloader from '@/shared/ui/preloader'
 
 const UserWithdrawalsItemPage = () => {
     const { t } = useTranslation()
     const { id } = useParams<{ id: string }>()
     const { ticket, isPending, addComment } = useWithdrawTicket(id)
+
+    if (isPending) {
+        return <Preloader />
+    }
 
     return (
         <>
@@ -28,9 +33,7 @@ const UserWithdrawalsItemPage = () => {
                 ]}
             />
             <h1 className={s.title}>{t('common.ticket')}</h1>
-            {isPending ? (
-                <p className="mt-2">{t('common.loading')}...</p>
-            ) : !ticket ? (
+            {!ticket ? (
                 <p className="mt-2">{t('common.no-ticket')}</p>
             ) : (
                 <div className={s.grid}>

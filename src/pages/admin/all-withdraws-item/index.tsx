@@ -12,6 +12,7 @@ import {
 } from '@/entities/withdrawal-ticket'
 import TicketStatusModule from '@/shared/ui/ticket-status-module'
 import { TicketPaymentDetails } from '../../../entities/payment-detail'
+import Preloader from '@/shared/ui/preloader'
 
 const AllWithdrawalsItemPage = () => {
     const { t } = useTranslation()
@@ -24,6 +25,10 @@ const AllWithdrawalsItemPage = () => {
         needRefresh: refreshTicket,
     } = useWithdrawTicket(id)
 
+    if (isPending) {
+        return <Preloader />
+    }
+
     return (
         <>
             <Breadcrumbs
@@ -35,9 +40,7 @@ const AllWithdrawalsItemPage = () => {
                 ]}
             />
             <h1 className={s.title}>{t('common.ticket')}</h1>
-            {isPending ? (
-                <p className="mt-2">{t('common.loading')}...</p>
-            ) : !ticket ? (
+            {!ticket ? (
                 <p className="mt-2">{t('common.no-ticket')}</p>
             ) : (
                 <div className={s.grid}>

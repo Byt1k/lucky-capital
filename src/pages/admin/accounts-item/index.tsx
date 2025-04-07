@@ -9,7 +9,6 @@ import {
     AccountBalances,
     AccountStatus,
     useUser,
-    UserRole,
     getAccountReferralsList,
     ReferralsList,
     ReferralUserInfo,
@@ -21,13 +20,13 @@ import { SelectOptionType } from '@/shared/ui/select/select'
 import { usePaginationRequest } from '@/shared/lib/pagination-request'
 import { dateToTicksUTC } from '@/shared/lib/datetime-converter'
 import { useDebounceValue } from '@/shared/lib/debounce-value'
+import Preloader from '@/shared/ui/preloader'
 
 const AccountsItemPage = () => {
     const { t } = useTranslation()
     const { id } = useParams()
     const { user, isPending, refresh } = useUser(id)
 
-    const [selectedRole, setSelectedRole] = useState<UserRole>()
     const [isDisabled, setIsDisabled] = useState<boolean>()
     const {
         value: searchTerm,
@@ -38,7 +37,6 @@ const AccountsItemPage = () => {
     const referrals = usePaginationRequest(getAccountReferralsList, {
         params: {
             accountId: user?.id!,
-            role: selectedRole,
             isDisabled: isDisabled,
             searchTerm: debounceSearchTerm,
         },
@@ -59,13 +57,17 @@ const AccountsItemPage = () => {
         params: {
             accountId: id!,
             from: dateToTicksUTC(transactionsDate.startDate),
-            to: dateToTicksUTC(transactionsDate.endDate, true),
+            to: dateToTicksUTC(transactionsDate.endDate, { inclusive: true }),
             transactionTypes: transactionsTypes.map(
                 opt => opt.value,
             ) as TransactionType[],
         },
         deps: [user]
     })
+
+    if (isPending) {
+        return <Preloader />
+    }
 
     return (
         <>
@@ -82,7 +84,7 @@ const AccountsItemPage = () => {
                     <h1>{t('user.account')}</h1>
                 </div>
 
-                {!isPending && user && (
+                {user && (
                     <ReferralUserInfo
                         referrerId={user.marketing.referrerId}
                         userId={user.id}
@@ -90,9 +92,7 @@ const AccountsItemPage = () => {
                 )}
             </div>
 
-            {isPending && !user ? (
-                <p>{t('common.loading')}...</p>
-            ) : !user ? (
+            {!user ? (
                 <p className="mt-4">{t('user.account-not-found')}</p>
             ) : (
                 <>
@@ -118,8 +118,6 @@ const AccountsItemPage = () => {
                             <ReferralsList
                                 title={t('user.account-referrals')}
                                 data={referrals}
-                                selectedRole={selectedRole}
-                                setSelectedRole={setSelectedRole}
                                 isDisabled={isDisabled}
                                 setIsDisabled={setIsDisabled}
                                 searchTerm={searchTerm}

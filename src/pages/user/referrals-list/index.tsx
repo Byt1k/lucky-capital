@@ -5,7 +5,6 @@ import {
     useCurrentUser,
     getMyReferralsList,
     ReferralsList,
-    UserRole,
 } from '@/entities/user'
 import { usePaginationRequest } from '@/shared/lib/pagination-request'
 import { useState } from 'react'
@@ -15,7 +14,6 @@ export const MyReferralsListPage = () => {
     const { t } = useTranslation()
     const { user } = useCurrentUser()
 
-    const [selectedRole, setSelectedRole] = useState<UserRole>()
     const [isDisabled, setIsDisabled] = useState<boolean>()
     const {
         value: searchTerm,
@@ -25,7 +23,6 @@ export const MyReferralsListPage = () => {
 
     const data = usePaginationRequest(getMyReferralsList, {
         params: {
-            role: selectedRole,
             isDisabled: isDisabled,
             searchTerm: debounceSearchTerm,
         },
@@ -53,8 +50,6 @@ export const MyReferralsListPage = () => {
             </div>
             <ReferralsList
                 data={data}
-                selectedRole={selectedRole}
-                setSelectedRole={setSelectedRole}
                 isDisabled={isDisabled}
                 setIsDisabled={setIsDisabled}
                 searchTerm={searchTerm}

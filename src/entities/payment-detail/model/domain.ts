@@ -52,6 +52,7 @@ export interface BankCardDetails extends CommonDetails {
         Name: string
         Country: string
         BankName: string
+        Phone: string
     }
     currency: BankCardCurrency
 }
