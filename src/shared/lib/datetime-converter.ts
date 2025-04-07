@@ -5,18 +5,23 @@ const TICKS_DIFF_DAY = 863990000000 // Сутки без одной секунд
 export const TICKS_DAY = 864000000000 // Сутки
 
 // Функция для преобразования Date в Ticks
-export function dateToTicksUTC(d: string | null, inclusive?: true) {
+export function dateToTicksUTC(d: string | null, params?: { inclusive?: true, convertToUTC?: boolean }) {
     if (!d) return
 
     const date = new Date(d)
-    const timezoneOffset = date.getTimezoneOffset() * 60 * 1000 // в милисекундах
 
     // Получаем количество миллисекунд с 1970-01-01
-    const millisecondsSinceEpoch = date.getTime() - timezoneOffset
+    let millisecondsSinceEpoch = date.getTime()
+
+    if (!params?.convertToUTC) {
+        const timezoneOffset = date.getTimezoneOffset() * 60 * 1000 // в милисекундах
+        millisecondsSinceEpoch = millisecondsSinceEpoch - timezoneOffset
+    }
+
     // Преобразуем миллисекунды в ticks и добавляем смещение эпохи
     let res = millisecondsSinceEpoch * TICKS_PER_MILLISECOND + EPOCH_OFFSET
 
-    if (inclusive) {
+    if (params?.inclusive) {
         const offset = res % TICKS_DAY
         res = res - offset + TICKS_DIFF_DAY
     }

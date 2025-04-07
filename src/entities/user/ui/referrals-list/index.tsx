@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import Table from '@/shared/ui/table'
-import { ReferralUser, UserRole, userRolesList } from '../../model/domain'
+import { ReferralUser, userRolesList } from '../../model/domain'
 import { useCurrentUser } from '../../model/use-current-user'
 import { useTranslation } from '@/shared/lib/translations'
 import { TableColumns } from '@/shared/ui/table'
@@ -28,8 +28,6 @@ export const ReferralsList: React.FC<Props> = ({
     },
     searchTerm,
     setSearchTerm,
-    selectedRole,
-    setSelectedRole,
     isDisabled,
     setIsDisabled,
 }) => {
@@ -125,19 +123,6 @@ export const ReferralsList: React.FC<Props> = ({
                     onChange={setSearchTerm}
                 />
                 <Select
-                    className="max-w-[300px]"
-                    options={Object.entries(userRolesList).map(
-                        ([role, keys]) => ({
-                            value: role,
-                            label: t(keys),
-                        }),
-                    )}
-                    value={selectedRole}
-                    onChange={v => setSelectedRole(v as UserRole)}
-                    placeholder={t('common.role')}
-                    allowClear
-                />
-                <Select
                     className="max-w-[250px]"
                     options={[
                         { value: 'false', label: t('user.active') },
@@ -176,8 +161,6 @@ interface Props {
     data: PaginationRequestData<ReferralUser>
     searchTerm: string
     setSearchTerm: (v: string) => void
-    selectedRole: UserRole | undefined
-    setSelectedRole: (v: UserRole | undefined) => void
     isDisabled: boolean | undefined
     setIsDisabled: (v: boolean | undefined) => void
 }

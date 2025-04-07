@@ -7,6 +7,7 @@ import Breadcrumbs from '@/shared/ui/breadcrumbs'
 import { useTranslation } from '@/shared/lib/translations'
 import { routes } from '@/kernel/routes'
 import { getLastActivePayment, Payment } from '@/entities/payments'
+import Preloader from '@/shared/ui/preloader'
 
 const ManualTopUpBalancePage = () => {
     const { t } = useTranslation()
@@ -31,7 +32,7 @@ const ManualTopUpBalancePage = () => {
     }, [])
 
     if (lastPayment === undefined) {
-        return <div>{t('common.loading')}...</div>
+        return <Preloader />
     }
 
     if (lastPayment === 'error') {

@@ -42,7 +42,7 @@ export const SystemPaymentsModule: React.FC<Props> = ({
                     pageSize: pageSize,
                     balanceName: balanceName,
                     startFrom: dateToTicksUTC(selectedDate.startDate),
-                    startTo: dateToTicksUTC(selectedDate.endDate, true),
+                    startTo: dateToTicksUTC(selectedDate.endDate, { inclusive: true }),
                 })
             } catch {
                 toast.error(t('errors.something-went-wrong'))

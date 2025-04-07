@@ -97,6 +97,10 @@
 
     .profile {
         width: 100%;
+
+        > div > svg path {
+            stroke: var(--color-main-3);
+        }
     }
 
     .navigation {

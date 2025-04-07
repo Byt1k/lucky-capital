@@ -24,6 +24,7 @@ import {
     createPaymentRecord,
 } from '@/entities/payments'
 import { getMinimumDeposits, MinDeposits } from '@/entities/balance'
+import Preloader from '@/shared/ui/preloader'
 
 interface FormState {
     type: PaymentType
@@ -107,7 +108,7 @@ export const TopUpBalanceForm: React.FC<Props> = ({
     }
 
     if (!minDeposits) {
-        return <div>{t('common.loading')}...</div>
+        return <Preloader />
     }
 
     return (

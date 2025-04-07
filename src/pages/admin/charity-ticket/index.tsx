@@ -10,12 +10,17 @@ import {
     TicketInfo,
 } from '@/entities/charity-ticket'
 import TicketStatusModule from '@/shared/ui/ticket-status-module'
+import Preloader from '@/shared/ui/preloader'
 
 const AdminCharityTicketPage = () => {
     const { t } = useTranslation()
     const { id } = useParams()
 
     const { ticket, isPending, needRefresh } = useCharityTicket(id)
+
+    if (isPending) {
+        return <Preloader />
+    }
 
     return (
         <>
@@ -28,9 +33,7 @@ const AdminCharityTicketPage = () => {
                 ]}
             />
             <h1 className={s.title}>{t('common.ticket')}</h1>
-            {isPending ? (
-                <p className="mt-2">{t('common.loading')}...</p>
-            ) : !ticket ? (
+            {!ticket ? (
                 <p className="mt-2">{t('common.no-ticket')}</p>
             ) : (
                 <div className={s.grid}>

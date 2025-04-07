@@ -52,7 +52,7 @@ export const AccountInfo: React.FC<Props> = React.memo(
                 <div className={s.head}>
                     <h3>{t('user.account-info')}</h3>
 
-                    {(currentUser.role === 'lc-admin') || (currentUser.role === 'lc-sys-admin' && user.role === 'lc-user') && (
+                    {((currentUser.role === 'lc-admin') || (currentUser.role === 'lc-sys-admin' && user.role === 'lc-user')) && (
                         <Link to={routes.admin.accountEditor({ id: user.id })}>
                             {t('common.edit')}
                         </Link>

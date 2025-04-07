@@ -66,7 +66,7 @@ export const GenerateSystemPaymentForm: React.FC<Props> = ({
         }
 
         const dateFromUtc = dateToTicksUTC(formState.date.startDate)!
-        const dateToUtc = dateToTicksUTC(formState.date.endDate, true)!
+        const dateToUtc = dateToTicksUTC(formState.date.endDate, { inclusive: true })!
         const amount = Math.ceil((dateToUtc - dateFromUtc) / TICKS_DAY)
 
         if (

@@ -48,7 +48,7 @@ export const CreateCodeModule: React.FC<Props> = ({ updateList }) => {
             try {
                 await createRegisterCode({
                     code: formState.code,
-                    endDateAtUtc: dateToTicksUTC(formState.expiredAt, true),
+                    endDateAtUtc: dateToTicksUTC(formState.expiredAt, { inclusive: true }),
                 })
                 updateList?.()
                 setErrors(null)

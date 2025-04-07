@@ -24,12 +24,13 @@ export const TicketPaymentDetails: React.FC<Props> = React.memo(({ className, ti
     const res = parsePaymentDetail(paymentDetails)
 
     if (paymentDetails.type === 'BankCard') {
-        const { Number, Country, BankName, Name } = (res as BankCardDetails).details
+        const { Number, Country, BankName, Name, Phone } = (res as BankCardDetails).details
 
         parsedPaymentDetails[t('payment-details.bank-card')] = Number
         parsedPaymentDetails[t('payment-details.bank-name')] = BankName
         parsedPaymentDetails[t('payment-details.bank-country')] = Country
         parsedPaymentDetails[t('payment-details.cardholder')] = Name
+        parsedPaymentDetails[t('payment-details.phone-number')] = Phone
     }
 
     if (paymentDetails.type === 'CryptoAddress') {

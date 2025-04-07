@@ -40,14 +40,16 @@ export const SystemPayments = React.memo(() => {
         params: {
             balanceName: 'Profit',
             startFrom: dateToTicksUTC(profitDateFilter.startDate),
-            startTo: dateToTicksUTC(profitDateFilter.endDate, true),
+            startTo: dateToTicksUTC(profitDateFilter.endDate, { inclusive: true }),
+            sortDateDesc: false,
         },
     })
     const incomeData = usePaginationRequest(getSystemPayments, {
         params: {
             balanceName: 'Income',
             startFrom: dateToTicksUTC(incomeDateFilter.startDate),
-            startTo: dateToTicksUTC(incomeDateFilter.endDate, true),
+            startTo: dateToTicksUTC(incomeDateFilter.endDate, { inclusive: true }),
+            sortDateDesc: false,
         },
     })
 
