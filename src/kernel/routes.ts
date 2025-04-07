@@ -40,7 +40,7 @@ export const routes = {
     external: {
         support: () => 'https://t.me/+zqRWyUL0tSZiMzZi',
         tgPrivateGroup: () => 'https://t.me/+U-cMpuigbZQ2MmVi',
-        education: () => 'https://t.me/+UTyBh_mHskRiMDNi',
+        education: () => 'https://t.me/+cDnxUwePdntlZTgy',
         tradingSignals: () => 'https://t.me/+8_ljk67dvMlmZTc6',
         tgChannel: () => 'https://t.me/luckycapital_offcial',
         instagram: () => 'https://www.instagram.com/mr.lucky_andrey/',
