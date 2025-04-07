@@ -80,7 +80,7 @@ deploy-production-app:
         git fetch origin &&
         git reset --hard origin/$PRODUCTION_BRANCH &&
         npm install &&
-        npm run build:prod
+        npm run build:prod &&
         pm2 delete react-production || true &&
         pm2 start npx --name \"react-production\" -- vite preview --host 0.0.0.0 --port 5000 &&
         pm2 save
