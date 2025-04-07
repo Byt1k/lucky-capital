@@ -1,0 +1,32 @@
+@use "@/shared/lib/fonts";
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.result {
+    display: flex;
+    gap: 40px;
+    background-color: var(--color-additional-4);
+    border-radius: 16px;
+    padding: 20px;
+    max-width: max-content;
+
+    span {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+    }
+
+    p {
+        @include fonts.font-14-semibold;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .result {
+        flex-direction: column;
+        max-width: 100%;
+    }
+}

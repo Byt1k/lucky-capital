@@ -1,0 +1,73 @@
+@use '../../lib/fonts';
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 8px;
+    padding: 0 40px;
+    height: 49px;
+    transition: all 0.2s ease;
+    @include fonts.font-14-medium;
+
+    &.primary {
+        background-color: var(--color-main-3);
+        color: var(--color-main-1);
+
+        &:hover {
+            opacity: 0.95;
+        }
+
+        &:disabled,
+        &:disabled:hover {
+            background-color: var(--color-additional-2);
+        }
+    }
+
+    &.secondary {
+        background-color: var(--color-additional-1);
+        color: var(--color-main-3);
+
+        &:hover {
+            opacity: 0.95;
+        }
+    }
+
+    &.outlined {
+        background-color: var(--color-main-1);
+        color: var(--color-main-3);
+        border: 1px solid var(--color-main-3);
+
+        &:hover {
+            background-color: var(--color-main-3);
+            color: var(--color-main-1);
+        }
+    }
+
+    &.danger {
+        background-color: var(--color-warning-1);
+        color: var(--color-main-2);
+
+        &:hover {
+            opacity: 0.95;
+        }
+    }
+
+    &.action {
+        background-color: var(--color-additional-1);
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        border-radius: 4px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: auto;
+
+        &:hover {
+            opacity: 0.5;
+        }
+    }
+}

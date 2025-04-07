@@ -1,0 +1,42 @@
+@use '@/shared/lib/fonts';
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    a {
+        @include fonts.font-14-semibold;
+        color: var(--color-main-3);
+        text-decoration: underline;
+    }
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    > * {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .actions {
+        display: flex;
+        flex-direction: column;
+
+        > *:nth-child(1) {
+            order: 2;
+        }
+
+        > *:nth-child(2) {
+            order: 1;
+        }
+
+        > * {
+            order: 3;
+        }
+    }
+}

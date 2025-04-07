@@ -1,0 +1,71 @@
+@use '@/shared/lib/fonts';
+
+.wrapper {
+    margin-top: 40px;
+}
+
+.amount {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    p {
+        color: var(--color-main-2);
+    }
+
+    span {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+    }
+}
+
+.userLink {
+    color: var(--color-main-3);
+    text-decoration: underline;
+}
+
+.filter {
+    display: flex;
+    gap: 12px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media screen and (max-width: 1200px) {
+    .amountColumn {
+        grid-column: span 2;
+        order: 3;
+    }
+
+    .typeColumn {
+        order: 4;
+    }
+
+    .statusColumn {
+        order: 2;
+    }
+
+    .column {
+        order: 5;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .filter {
+        flex-direction: column;
+
+        > * {
+            max-width: 100%;
+        }
+    }
+
+    .pagination {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+}

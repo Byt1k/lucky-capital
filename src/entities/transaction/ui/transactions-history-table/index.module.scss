@@ -1,0 +1,46 @@
+@use '@/shared/lib/fonts';
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    p {
+        color: var(--color-main-2);
+    }
+
+    span {
+        color: var(--color-additional-2);
+        @include fonts.font-12-regular;
+    }
+
+    a {
+        color: var(--color-main-3);
+        @include fonts.font-12-regular;
+        text-decoration: underline;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .numberColumn {
+        display: none !important;
+    }
+
+    .typeColumn {
+        > div {
+            word-break: break-all;
+        }
+    }
+
+    .dateColumn {
+        order: 2;
+    }
+
+    .descriptionColumn {
+        order: 3;
+    }
+
+    .actionsColumn {
+        order: 4;
+    }
+}

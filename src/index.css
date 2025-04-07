@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+:root {
+    --color-main-1: #ffffff;
+    --color-main-2: #0e1e46;
+    --color-main-3: #2972ff;
+
+    --color-additional-1: #f6f8ff;
+    --color-additional-2: #80848e;
+    --color-additional-3: #060f2f;
+    --color-additional-4: #fafafa;
+    --color-additional-5: #727272;
+    --color-additional-6: #fafbfc;
+
+    --color-warning-1: #ffefef;
+    --color-warning-2: #f41f1f;
+    --color-warning-3: #fffaef;
+    --color-warning-4: #db9f1e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-additional-1);
+    font-family: 'Montserrat', serif;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--color-main-2);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#root {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow: hidden;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 46px;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 32px;
+}
+
+h3 {
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 32px;
+}
+
+h4 {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+}
+
+.container {
+    width: calc(100% - 120px);
+    margin: 0 auto;
+    max-width: none;
+}
+
+@media screen and (max-width: 1200px) {
+}
+
+@media screen and (max-width: 767px) {
+    h1 {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    h2 {
+    }
+
+    h3 {
+        font-size: 20px;
+        line-height: 24px;
+    }
+
+    h4 {
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 100%;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+    }
+}

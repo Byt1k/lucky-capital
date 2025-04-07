@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f6f8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-weight: 400;
+    padding: 20px 0;
+}
+
+.wrapper {
+    width: 435px;
+    padding: 40px 40px 25px;
+    background-color: #fff;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.locale-switcher {
+    position: absolute;
+    top: 0;
+    right: -20px;
+    transform: translateX(100%);
+    width: 70px;
+    border-radius: 16px;
+    background-color: #fff;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.locale-switcher .item img {
+    width: 30px;
+    height: 20px;
+    transition: all 0.2s ease;
+    opacity: 0.5;
+}
+
+.locale-switcher .item.selected img {
+    width: 45px;
+    height: 30px;
+    opacity: 1;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 32px;
+    text-align: center;
+    color: #0e1e46;
+    margin-top: 16px;
+}
+
+.description {
+    font-size: 14px;
+    color: #80848e;
+    text-align: center;
+    width: 100%;
+}
+
+.description a {
+    color: #2972ff;
+    text-decoration: underline;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    width: 100%;
+}
+
+.input {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #80848eff;
+}
+
+.input input {
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    color: #060f2fff;
+    background-color: #fafafaff;
+    padding: 20px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+.input input:focus {
+    outline: none;
+    border: 1px solid #2972ff;
+}
+
+.input input::placeholder {
+    color: #80848e;
+}
+
+.input.error input {
+    border: 1px solid #f41f1f;
+    color: #f41f1f;
+    background-color: #ffefef;
+}
+
+.input-password {
+    position: relative;
+}
+
+.input-password input {
+    width: 100%;
+}
+
+.input-password .icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 16px;
+    cursor: pointer;
+}
+
+.input-password .icon img {
+    display: none;
+}
+
+.input-password .icon.eye-open .open {
+    display: block;
+}
+
+.input-password .icon.eye-close .close {
+    display: block;
+}
+
+.errorMessage {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f41f1f;
+}
+
+.checkbox {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 17px;
+    color: #727272;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 8px;
+    padding: 0 40px;
+    height: 49px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background-color: #2972ff;
+    color: #fff;
+
+    &:hover {
+        opacity: 0.95;
+    }
+}
+
+.btn.secondary {
+    background-color: #f6f8ff;
+    color: #2972ff;
+
+    &:hover {
+        opacity: 0.95;
+    }
+}
+
+.btn.outlined {
+    background-color: transparent;
+    color: #2972ff;
+    border: 1px solid #2972ff;
+
+    &:hover {
+        background-color: #2972ff;
+        color: #fff;
+    }
+}
+
+.sign-up {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sign-up p {
+    font-size: 14px;
+    line-height: 17px;
+    text-align: center;
+}
+
+.sign-up {
+    width: 100%;
+}
+
+
+@media screen and (max-width: 767px) {
+    .wrapper {
+        width: calc(100% - 24px);
+        margin-top: 70px;
+        padding: 16px 24px 12px;
+    }
+    .locale-switcher {
+        top: -12px;
+        right: 50%;
+        transform: translate(50%, -100%);
+        flex-direction: row;
+        align-items: center;
+        width: max-content;
+    }
+
+    .logo {
+        max-width: 120px;
+        margin-bottom: 16px;
+        gap: 8px;
+    }
+}

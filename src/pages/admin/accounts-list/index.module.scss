@@ -1,0 +1,96 @@
+@use '@/shared/lib/fonts';
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.wrapper {
+    margin-top: 28px;
+}
+
+.filter {
+    display: flex;
+    gap: 12px;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    p {
+        color: var(--color-main-2);
+    }
+
+    span {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+    }
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media screen and (max-width: 1200px) {
+    .column {
+        order: 1;
+    }
+
+    .descriptionColumn {
+        order: 2;
+    }
+
+    .attractedMoneyColumn {
+        order: 1;
+    }
+
+    .amountReferralsColumn {
+        order: 1
+    }
+
+    .statusColumn {
+        order: 3;
+    }
+
+    .linkColumn {
+        grid-column: span 2;
+        order: 4;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        margin-top: 12px;
+
+        a {
+            width: 100%;
+        }
+    }
+
+    .wrapper {
+        margin-top: 20px;
+    }
+
+    .filter {
+        flex-direction: column;
+
+        > * {
+            max-width: 100%;
+        }
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,49 @@
+@use '@/shared/lib/fonts';
+
+.comment {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .avatar {
+        min-width: 57px;
+        width: 57px;
+        height: 57px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--color-main-3);
+        color: var(--color-main-3);
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            span {
+                @include fonts.font-10-medium;
+                color: var(--color-additional-2);
+            }
+        }
+
+        > p {
+            @include fonts.font-14-medium;
+        }
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .btn {
+        width: 100%;
+        margin-top: 20px;
+    }
+}

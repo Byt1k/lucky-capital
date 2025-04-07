@@ -1,0 +1,37 @@
+@use '@/shared/lib/fonts';
+
+.head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    .description {
+        @include fonts.font-16-medium;
+        color: var(--color-additional-5);
+    }
+}
+
+.form {
+    width: 605px;
+    margin: 40px auto 0;
+}
+
+@media screen and (max-width: 767px) {
+    .head {
+        align-items: flex-start;
+
+        .description {
+            @include fonts.font-12-medium;
+        }
+    }
+
+    .form {
+        width: 100%;
+        margin-top: 20px;
+
+        > button {
+            max-width: 100%;
+        }
+    }
+}

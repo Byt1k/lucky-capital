@@ -1,0 +1,102 @@
+@use '@/shared/lib/fonts';
+
+.profile {
+    position: relative;
+    z-index: 10;
+
+    .head {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            width: 33px;
+            height: 33px;
+            border-radius: 8px;
+            border: 1px solid var(--color-main-3);
+            color: var(--color-main-3);
+        }
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 140px;
+
+            p {
+                @include fonts.font-14-semibold;
+            }
+
+            span {
+                @include fonts.font-10-medium;
+
+                color: var(--color-additional-2);
+            }
+        }
+
+        > svg {
+            transition: all 0.2s ease;
+            margin-left: auto;
+        }
+    }
+
+    .dropdown {
+        position: absolute;
+        top: calc(100% + 12px);
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        background-color: var(--color-main-1);
+        width: 100%;
+        border-radius: 8px;
+        padding: 12px;
+
+        .item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            span {
+                @include fonts.font-10-medium;
+                color: var(--color-additional-2);
+            }
+
+            p {
+                @include fonts.font-16-medium;
+            }
+        }
+    }
+
+    .settingsLink {
+        display: inline-flex;
+        align-items: center;
+        width: max-content;
+        gap: 8px;
+        @include fonts.font-14-medium;
+        margin-top: 8px;
+        margin-bottom: 4px;
+    }
+
+    .logoutBtn {
+        width: 100%;
+        height: 41px;
+    }
+
+    &.opened {
+        .head {
+            > svg {
+                transform: rotate(180deg);
+            }
+        }
+
+        .dropdown {
+            display: flex;
+        }
+    }
+}

@@ -1,0 +1,23 @@
+@use '@/shared/lib/fonts';
+
+.wrapper {
+    gap: 16px;
+}
+
+.description {
+    margin: 12px 0;
+    color: var(--color-additional-5);
+    @include fonts.font-12-medium;
+}
+
+.actions {
+    margin-top: 12px;
+}
+
+@media screen and (max-width: 767px) {
+    .actions {
+        button {
+            width: 100%;
+        }
+    }
+}

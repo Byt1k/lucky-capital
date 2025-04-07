@@ -1,0 +1,23 @@
+@use '@/shared/lib/fonts';
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    a {
+        @include fonts.font-14-semibold;
+        color: var(--color-main-3);
+        text-decoration: underline;
+    }
+}
+
+.deactivateBtn {
+    max-width: max-content;
+}
+
+@media screen and (max-width: 767px) {
+    .deactivateBtn {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,95 @@
+@use '@/shared/lib/fonts';
+
+.table {
+    width: 100%;
+
+    td {
+        @include fonts.font-14-semibold();
+
+        &:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        &:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+    }
+
+    thead {
+        td {
+            padding: 17px 20px;
+            background-color: var(--color-additional-4);
+            color: var(--color-additional-5);
+        }
+    }
+
+    tbody {
+        tr {
+            &.disable {
+                opacity: 0.5;
+            }
+
+            &:nth-child(2n) {
+                background-color: var(--color-additional-6);
+            }
+
+            td {
+                padding: 25px 20px;
+
+                &:first-child {
+                    color: var(--color-additional-2);
+                }
+
+                .title {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+.input {
+    input {
+        padding: 5px;
+    }
+}
+
+.btnSubmit:not(:disabled) {
+    svg path {
+        stroke: var(--color-main-3);
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .table {
+        display: block;
+
+        thead {
+            display: none;
+        }
+
+        tbody {
+            display: block;
+
+            tr {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+
+                td {
+                    color: var(--color-additional-5);
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    padding: 12px;
+                    max-width: 100%;
+                    width: 100%;
+
+                    .title {
+                        display: block;
+                        color: var(--color-main-2);
+                    }
+                }
+            }
+        }
+    }
+}

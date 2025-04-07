@@ -1,0 +1,23 @@
+@use '../../lib/fonts';
+
+.progressbar {
+    width: 100%;
+    height: 33px;
+    background-color: var(--color-additional-1);
+    border-radius: 8px;
+    position: relative;
+
+    > div {
+        height: inherit;
+        border-radius: inherit;
+        min-width: min-content;
+        max-width: 100%;
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        @include fonts.font-14-medium;
+        color: var(--color-main-1);
+        background-color: var(--color-main-3);
+        transition: all 0.2s ease;
+    }
+}

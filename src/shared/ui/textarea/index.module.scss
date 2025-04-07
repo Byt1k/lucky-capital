@@ -1,0 +1,88 @@
+@use '../../lib/fonts';
+
+.wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    label {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+    }
+
+    textarea {
+        width: 100%;
+        @include fonts.font-16-medium;
+        transition: all 0.2s ease;
+        color: var(--color-additional-3);
+        background-color: var(--color-additional-4);
+        padding: 20px 16px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        resize: none;
+        height: 170px;
+
+        &:focus {
+            outline: none;
+            border: 1px solid var(--color-main-3);
+        }
+
+        &::placeholder {
+            color: var(--color-additional-2);
+        }
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+
+        &:read-only {
+            border: 1px solid var(--color-main-3);
+            background-color: var(--color-additional-1);
+            cursor: auto;
+        }
+
+        &:disabled {
+            border: 1px solid var(--color-additional-4);
+            background-color: var(--color-main-1);
+            color: var(--color-additional-5);
+            cursor: auto;
+        }
+    }
+
+    &.error {
+        textarea {
+            border: 1px solid var(--color-warning-2);
+            color: var(--color-warning-2);
+            background-color: var(--color-warning-1);
+        }
+    }
+
+    &.locked {
+        pointer-events: none;
+
+        textarea {
+            color: var(--color-additional-5);
+        }
+    }
+
+    .errorMessage {
+        @include fonts.font-12-medium;
+        color: var(--color-warning-2);
+    }
+
+    .icon {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 16px;
+    }
+
+    .limit {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+        display: block;
+        text-align: right;
+    }
+}

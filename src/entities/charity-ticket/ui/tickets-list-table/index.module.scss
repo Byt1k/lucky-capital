@@ -1,0 +1,54 @@
+@use '@/shared/lib/fonts';
+
+.wrapper {
+    margin-top: 28px;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 1250px;
+
+    p {
+        color: var(--color-main-2);
+    }
+
+    span {
+        white-space: pre-wrap;
+        font-weight: 500;
+    }
+}
+
+.link {
+    display: block;
+    margin-left: auto;
+    max-width: max-content;
+
+    svg {
+        transform: rotate(-90deg);
+
+        path {
+            stroke: var(--color-main-2);
+        }
+    }
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media screen and (max-width: 1200px) {
+    .descriptionColumn,
+    .linkColumn {
+        grid-column: span 2;
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+    }
+}

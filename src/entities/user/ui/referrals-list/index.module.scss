@@ -1,0 +1,67 @@
+@use '@/shared/lib/fonts';
+
+.userColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    p {
+        color: var(--color-main-2);
+    }
+
+    span {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+    }
+}
+
+.filter {
+    display: flex;
+    gap: 12px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media screen and (max-width: 1200px) {
+    .numberColumn {
+        display: none !important;
+    }
+
+    .statusColumn {
+        order: 2;
+    }
+
+    .dateColumn {
+        grid-column: span 2;
+        order: 3;
+    }
+
+    .column {
+        order: 3;
+    }
+
+    .linkColumn {
+        order: 4;
+        grid-column: span 2;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .filter {
+        flex-direction: column;
+
+        > * {
+            max-width: 100%;
+        }
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+    }
+}

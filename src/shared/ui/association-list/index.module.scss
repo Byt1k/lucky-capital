@@ -1,0 +1,38 @@
+@use '../../lib/fonts';
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    span {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+    }
+
+    p {
+        @include fonts.font-14-medium;
+    }
+
+    .item {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        width: 100%;
+        white-space: nowrap;
+
+        div {
+            width: 100%;
+            border-bottom: 2px dotted var(--color-additional-2);
+            opacity: 0.7;
+            align-self: flex-end;
+            margin-bottom: 2px;
+        }
+    }
+
+    .longItem {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+}

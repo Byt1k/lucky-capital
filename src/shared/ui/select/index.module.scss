@@ -1,0 +1,123 @@
+@use '../../lib/fonts';
+
+.wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    label {
+        @include fonts.font-12-medium;
+        color: var(--color-additional-2);
+    }
+
+    .select {
+        @include fonts.font-16-medium;
+        color: var(--color-additional-3);
+        position: relative;
+
+        .value {
+            background-color: var(--color-additional-4);
+            padding: 20px 36px 20px 16px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+
+            > p {
+                display: block;
+                overflow: hidden;
+            }
+
+            .placeholder {
+                color: var(--color-additional-2);
+            }
+        }
+
+        .dropdown {
+            background-color: var(--color-additional-4);
+            border-radius: 8px;
+            position: absolute;
+            top: calc(100% + 3px);
+            width: 100%;
+            max-height: 250px;
+            overflow-y: auto;
+            display: none;
+            z-index: 2;
+
+            &Icon {
+                transition: all 0.2s ease;
+            }
+
+            .item {
+                padding: 20px 16px;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                position: relative;
+                cursor: pointer;
+
+                &.selected {
+                    background-color: var(--color-additional-1);
+                }
+            }
+        }
+
+        &.opened {
+            .value {
+                border: 1px solid var(--color-main-3);
+            }
+
+            .dropdown {
+                display: block;
+
+                &Icon {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+
+        &.disabled {
+            pointer-events: none;
+
+            .value {
+                border: 1px solid var(--color-additional-4);
+                background-color: var(--color-main-1);
+                color: var(--color-additional-5);
+                cursor: auto;
+            }
+        }
+
+        &.error {
+            .value {
+                border: 1px solid var(--color-warning-2);
+                color: var(--color-warning-2);
+                background-color: var(--color-warning-1);
+
+                .icon svg path {
+                    stroke: var(--color-warning-2);
+                }
+            }
+        }
+
+        &.locked {
+            pointer-events: none;
+
+            .value {
+                color: var(--color-additional-5);
+            }
+        }
+    }
+
+    .errorMessage {
+        @include fonts.font-12-medium;
+        color: var(--color-warning-2);
+    }
+
+    .icon {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 16px;
+    }
+}

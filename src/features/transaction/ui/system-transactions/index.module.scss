@@ -1,0 +1,53 @@
+.systemTransactions {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .descriptionColumn {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        p {
+            color: var(--color-main-2);
+        }
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .numberColumn {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .systemTransactions {
+        .head {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+
+            a {
+                width: 100%;
+            }
+        }
+
+        .pagination {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+    }
+}

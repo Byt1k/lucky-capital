@@ -1,0 +1,35 @@
+@use '@/shared/lib/fonts';
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .status {
+        @include fonts.font-14-semibold;
+        color: var(--color-main-3);
+        text-decoration: underline;
+        padding: 6px 16px;
+        background-color: var(--color-additional-1);
+        border-radius: 8px;
+    }
+}
+
+.terms {
+    @include fonts.font-12-medium;
+    color: var(--color-additional-2);
+    margin: -12px 0 -8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    > p {
+        @include fonts.font-14-medium;
+    }
+}

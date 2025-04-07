@@ -1,0 +1,94 @@
+@use '@/shared/lib/fonts';
+
+.head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+
+    .description {
+        @include fonts.font-16-medium;
+        color: var(--color-additional-5);
+        max-width: 900px;
+    }
+}
+
+.wrapper {
+    width: 605px;
+    margin: 40px auto 0;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr max-content 1fr;
+        gap: 12px;
+        align-items: center;
+
+        > p {
+            margin-top: 25px;
+        }
+
+        > *:last-child {
+            align-self: end;
+        }
+    }
+
+    .errorMessage {
+        @include fonts.font-12-medium;
+        color: var(--color-warning-2);
+    }
+}
+
+.confirmWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    .actions {
+        display: flex;
+        gap: 12px;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .head {
+        .description {
+            max-width: 100%;
+        }
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .head {
+        text-align: left;
+        align-items: flex-start;
+
+        .description {
+            @include fonts.font-12-medium;
+        }
+    }
+
+    .wrapper {
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .confirmWrapper {
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+
+            > * {
+                width: 100%;
+                padding: 0;
+            }
+        }
+    }
+}

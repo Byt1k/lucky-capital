@@ -1,0 +1,38 @@
+.link {
+    display: block;
+    margin-left: auto;
+    max-width: max-content;
+
+    svg {
+        transform: rotate(-90deg);
+
+        path {
+            stroke: var(--color-main-2);
+        }
+    }
+
+    span {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .link {
+        max-width: 100%;
+        width: 100%;
+
+        > div {
+            border-radius: 8px;
+            width: 100% !important;
+        }
+
+        span {
+            display: block;
+            color: var(--color-main-2);
+        }
+
+        svg {
+            display: none;
+        }
+    }
+}

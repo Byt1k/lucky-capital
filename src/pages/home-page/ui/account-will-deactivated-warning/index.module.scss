@@ -1,0 +1,20 @@
+@use '@/shared/lib/fonts';
+
+.alert {
+    margin-bottom: 40px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    p {
+        @include fonts.font-12-medium;
+    }
+
+    a {
+        @include fonts.font-14-semibold;
+        text-decoration: underline;
+    }
+}
