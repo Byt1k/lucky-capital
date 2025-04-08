@@ -4,7 +4,7 @@ import s from './index.module.scss'
 import { svgIcons } from '../../lib/svgIcons'
 import { useCopyText } from '../../lib/copy-text'
 
-const InputCopy: React.FC<Props> = ({ value, className }) => {
+const InputCopy: React.FC<Props> = ({ value, label, className }) => {
     const { copyText } = useCopyText()
     const [isTextLong, setIsTextLong] = useState(false)
 
@@ -21,18 +21,21 @@ const InputCopy: React.FC<Props> = ({ value, className }) => {
     }, [valueRef.current, wrapperRef.current])
 
     return (
-        <div className={classNames(s.input, className)}>
-            <div
-                ref={wrapperRef}
-                className={classNames(s.value, {
-                    [s.showReplacer]: isTextLong,
-                })}
-            >
-                <span ref={valueRef}>{value}</span>
+        <div className={classNames(s.wrapper, className)}>
+            {label && <p className={s.label}>{label}</p>}
+            <div className={s.input}>
+                <div
+                    ref={wrapperRef}
+                    className={classNames(s.value, {
+                        [s.showReplacer]: isTextLong,
+                    })}
+                >
+                    <span ref={valueRef}>{value}</span>
+                </div>
+                <button type="button" onClick={() => copyText(value)}>
+                    {svgIcons.copy}
+                </button>
             </div>
-            <button type="button" onClick={() => copyText(value)}>
-                {svgIcons.copy}
-            </button>
         </div>
     )
 }
@@ -41,5 +44,6 @@ export default React.memo(InputCopy)
 
 interface Props {
     value: string
+    label?: string
     className?: string
 }
