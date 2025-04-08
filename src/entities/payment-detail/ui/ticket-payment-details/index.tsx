@@ -1,7 +1,7 @@
 import React from 'react'
 import { useTranslation } from '@/shared/lib/translations'
 import ModuleLayout from '@/shared/ui/module-layout'
-import Input from '@/shared/ui/input'
+import InputCopy from '@/shared/ui/input-copy'
 import { WithdrawTicket } from '@/entities/withdrawal-ticket'
 import { BankCardDetails, CryptoAddressDetails, parsePaymentDetail } from '../../model/domain'
 
@@ -42,11 +42,10 @@ export const TicketPaymentDetails: React.FC<Props> = React.memo(({ className, ti
         <ModuleLayout className={className}>
             <h3>{t('user.payment-details')}</h3>
             {Object.entries(parsedPaymentDetails).map(([label, value]) => (
-                <Input
+                <InputCopy
                     key={label}
                     label={label}
-                    defaultValue={value}
-                    locked
+                    value={value}
                 />
             ))}
         </ModuleLayout>

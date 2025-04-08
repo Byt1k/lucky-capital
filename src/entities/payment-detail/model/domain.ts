@@ -18,13 +18,14 @@ export const paymentDetailsTypes: Record<
     CryptoAddress: 'payment-details.crypto',
 }
 
-export type BankCardCurrency = 'Usd' | 'Eur' | 'Rub' | 'Inr'
+export type BankCardCurrency = 'Usd' | 'Eur' | 'Rub' | 'Inr' | 'Uah'
 
 export const bankCardCurrencies: Record<BankCardCurrency, string> = {
     Usd: 'USD',
     Eur: 'EUR',
     Rub: 'RUB',
     Inr: 'INR',
+    Uah: 'UAH'
 }
 
 export type CryptoCurrency = 'Usdt'
