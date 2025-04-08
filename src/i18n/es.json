@@ -140,7 +140,7 @@
         "no-account": "No tengo cuenta, quiero registrarme"
     },
     "about": {
-        "title": "Acerca de",
+        "title": "Sobre el proyecto Lucky Capital",
         "presentation": "Presentación",
         "video": "Video",
         "what-this": "¿Qué es Lucky Capital?",
@@ -162,7 +162,7 @@
         "example": "Ejemplo"
     },
     "faq": {
-        "title": "Preguntas frecuentes",
+        "title": "Información útil",
         "finance-terms": "Términos financieros de participación en el proyecto",
         "partner-ecosystem-simple": "Ecosistema de socios de ingresos: Descripción simplificada",
         "partner-ecosystem-detailed": "Ecosistema de socios de ingresos: Descripción detallada",
