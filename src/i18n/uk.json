@@ -413,7 +413,7 @@
         "input-card-number": "Введіть номер картки",
         "input-cardholder-name": "Введіть ім’я власника картки",
         "cardholder": "Ім’я власника картки",
-        "input-phone-number": "Введіть номер телефону (необов\’язково)",
+        "input-phone-number": "Введіть номер телефону (необов’язково)",
         "phone-number": "Номер телефону",
         "no-payment-details": "Немає збережених платіжних реквізитів",
         "need-payment-details": "Додайте реквізити",

@@ -53,3 +53,7 @@ export default tseslint.config({
 
 1. To translate the web app, go to the `src/i18n` folder and edit the files there.
 2. To translate Keycloak-related files, go to `keycloak/keycloak-theme/lucky-capital-theme/{template}/messages` and edit the files there.
+
+# How to manage links
+
+To manage links, go to the `src/kernel` folder and edit the `routes.ts` file.
