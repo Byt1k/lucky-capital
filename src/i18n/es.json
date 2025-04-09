@@ -276,7 +276,13 @@
         "time-range": "Rango de tiempo",
         "percentage-sum": "Monto total de pagos en %",
         "no-last-payment": "No se pudo obtener información sobre el último pago",
-        "confirm-payment-text": "Recarga de balances de los participantes según el plan de marketing {{balance}} al {{percents}}%"
+        "confirm-payment-text": "Recarga de balances de los participantes según el plan de marketing {{balance}} al {{percents}}%",
+        "decline-payment": "Cancelar orden",
+        "deleting-payment-title": "Cancelación de orden",
+        "deleting-payment-description": "¿Realmente deseas cancelar la orden?",
+        "you-sending": "Estás enviando",
+        "you-receive": "Vas a recibir",
+        "payment-qr-code": "Código QR para el pago"
     },
     "payment-statuses": {
         "Waiting": "Esperando",

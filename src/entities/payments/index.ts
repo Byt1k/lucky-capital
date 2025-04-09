@@ -3,6 +3,7 @@ export { generateSystemPayment } from './api/generate-system-payments'
 export { createPaymentRecord } from './api/create-payment-record'
 export { getLastActivePayment } from './api/get-last-active-payment'
 export { getPaymentsList } from './api/get-payments-list'
+export { deletePayment } from './api/delete-payment'
 
 export type {
     PaymentType,

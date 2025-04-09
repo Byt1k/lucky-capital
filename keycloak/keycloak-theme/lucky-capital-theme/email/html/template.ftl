@@ -65,7 +65,7 @@
                         height="31"
                         style="display: block; margin: 0 0 20px auto"
                     >
-                    <button style="background: none; display: block; margin-left: auto; max-width: max-content; font-size: 10px; color: #80848E">
+                    <button style="background: none; border: none; display: block; margin-left: auto; max-width: max-content; font-size: 10px; color: #80848E">
                         ${msg("unsubscribe")}
                     </a>
                 </td>

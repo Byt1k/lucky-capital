@@ -30,19 +30,15 @@
         left: 0;
         transition: all 1s linear;
     }
-}
 
-.lastPayment {
-    > p,
-    .status p {
+    > p {
         @include fonts.font-12-medium;
         color: var(--color-additional-2);
+        white-space: pre-wrap;
     }
 
     .status {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        margin-top: -8px;
     }
 
     .walletAddress {
@@ -55,9 +51,26 @@
             stroke: var(--color-main-3);
         }
     }
+    
+    .balance {
+        font-weight: 600;
+        color: var(--color-main-3);
+    }
 
     .qrcode {
         margin: 12px auto 0;
+    }
+
+    .amount {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: max-content;
+        margin: 0 auto;
+        padding: 28px 60px;
+        border-radius: 16px;
+        color: var(--color-main-3);
+        background-color: var(--color-additional-1);
     }
 }
 
@@ -78,15 +91,23 @@
         button {
             max-width: 100%;
         }
-    }
 
-    .lastPayment {
         div:has(> p > button.walletAddress) {
             align-items: flex-start;
             flex-direction: column;
 
             > div {
                 display: none;
+            }
+        }
+
+        .amount {
+            padding: 16px;
+            max-width: 100%;
+            width: 100%;
+
+            h3 {
+                @include fonts.font-14-semibold;
             }
         }
     }

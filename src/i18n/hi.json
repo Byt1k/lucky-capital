@@ -276,7 +276,13 @@
         "time-range": "समय रेंज",
         "percentage-sum": "कुल भुगतान राशि %",
         "no-last-payment": "अंतिम भुगतान के बारे में डेटा प्राप्त नहीं हुआ",
-        "confirm-payment-text": "मार्केटिंग योजना {{balance}} पर प्रतिभागियों के बैलेंस में {{percents}}% वृद्धि"
+        "confirm-payment-text": "मार्केटिंग योजना {{balance}} पर प्रतिभागियों के बैलेंस में {{percents}}% वृद्धि",
+        "decline-payment": "ऑर्डर रद्द करें",
+        "deleting-payment-title": "ऑर्डर रद्द करना",
+        "deleting-payment-description": "क्या आप वाकई ऑर्डर रद्द करना चाहते हैं?",
+        "you-sending": "आप भेज रहे हैं",
+        "you-receive": "आपको प्राप्त होगा",
+        "payment-qr-code": "भुगतान के लिए QR कोड"
     },
     "payment-statuses": {
         "Waiting": "प्रतीक्षा कर रहा है",

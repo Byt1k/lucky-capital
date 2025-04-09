@@ -276,7 +276,13 @@
         "time-range": "Time range",
         "percentage-sum": "Total amount of payments in %",
         "no-last-payment": "Failed to retrieve data for the last payment",
-        "confirm-payment-text": "Replenishment of participant balances according to the marketing plan {{balance}} at {{percents}}%"
+        "confirm-payment-text": "Replenishment of participant balances according to the marketing plan {{balance}} at {{percents}}%",
+        "decline-payment": "Cancel order",
+        "deleting-payment-title": "Order cancellation",
+        "deleting-payment-description": "Do you really want to cancel the order?",
+        "you-sending": "You are sending",
+        "you-receive": "You will receive",
+        "payment-qr-code": "QR code for payment"
     },
     "payment-statuses": {
         "Waiting": "Waiting",

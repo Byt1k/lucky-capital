@@ -16,10 +16,13 @@
     >
         ${msg("resetPassword")}
     </a>
-    <p>${linkExpiration}</p>
+
+    <#assign linkExpirationHours = linkExpiration / 60>
+    <#assign linkExpirationRounded = linkExpirationHours?int>
+    <p>${msg("linkExpiration", linkExpirationRounded)}</p>
 
     <p style="margin: 40px 0 12px;">${msg("linkNotSupported")}:</p>
-    <p style="padding: 12px; border: 1px solid #2972FF; border-radius: 8px; word-break: break-all">
+    <p style="padding: 12px; margin: 0 auto; border: 1px solid #2972FF; border-radius: 8px; word-break: break-all">
         ${link}
     </p>
 
@@ -28,7 +31,7 @@
         href="https://t.me/+zqRWyUL0tSZiMzZi"
         target="_blank"
         rel="noreferrer"
-        style="padding: 12px; display: block; max-width: max-content; border: 1px solid #2972FF; border-radius: 8px; word-break: break-all"
+        style="padding: 12px; display: block; max-width: max-content; border: 1px solid #2972FF; border-radius: 8px; margin: 0 auto; word-break: break-all"
     >
         https://t.me/+zqRWyUL0tSZiMzZi
     </p>

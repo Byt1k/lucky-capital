@@ -276,7 +276,13 @@
         "time-range": "Діапазон часу",
         "percentage-sum": "Загальна сума виплат у %",
         "no-last-payment": "Не вдалося отримати дані про останній платіж",
-        "confirm-payment-text": "Поповнення балансів учасників за маркетинговим планом {{balance}} на {{percents}}%"
+        "confirm-payment-text": "Поповнення балансів учасників за маркетинговим планом {{balance}} на {{percents}}%",
+        "decline-payment": "Скасувати ордер",
+        "deleting-payment-title": "Скасування ордера",
+        "deleting-payment-description": "Ви дійсно хочете скасувати ордер?",
+        "you-sending": "Ви надсилаєте",
+        "you-receive": "Ви отримаєте",
+        "payment-qr-code": "QR-код для оплати"
     },
     "payment-statuses": {
         "Waiting": "Очікування",
