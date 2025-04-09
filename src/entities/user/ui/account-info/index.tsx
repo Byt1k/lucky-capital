@@ -30,7 +30,7 @@ export const AccountInfo: React.FC<Props> = React.memo(
             'common.timezone': user.timezoneOffset,
 
             'common.role': t(userRolesList[user.role]),
-            'common.registration-date': ticksToDate(user.createdAtUtc),
+            'common.registration-date': ticksToDate(user.createdAtUtc, 'datetime'),
         }
 
         const [isPending, startTransition] = useTransition()

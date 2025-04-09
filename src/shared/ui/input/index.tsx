@@ -10,11 +10,13 @@ const Input: React.FC<Props> = ({
     isError,
     errorMessage,
     className,
+    value,
     onChange,
     type,
     locked,
     maxValue,
     availableValue,
+    allowClear,
     ...rest
 }) => {
     const { t } = useTranslation()
@@ -33,6 +35,7 @@ const Input: React.FC<Props> = ({
             <div className="relative w-full">
                 <input
                     type={!showPassword && isPassword ? 'password' : type}
+                    value={value}
                     onChange={e => onChange?.(e.target.value)}
                     {...rest}
                 />
@@ -47,7 +50,18 @@ const Input: React.FC<Props> = ({
                             : svgIcons.password.hidden}
                     </button>
                 )}
+
                 {locked && <i className={s.icon}>{svgIcons.locked}</i>}
+
+                {allowClear && !!value && (
+                    <i
+                        className={classNames(s.icon, 'cursor-pointer')}
+                        onClick={() => onChange?.('')}
+                    >
+                        {svgIcons.close}
+                    </i>
+                )}
+
                 {maxValue !== undefined && (
                     <button
                         type="button"
@@ -79,4 +93,5 @@ interface Props
     locked?: boolean
     maxValue?: string | number
     availableValue?: React.ReactNode
+    allowClear?: boolean
 }

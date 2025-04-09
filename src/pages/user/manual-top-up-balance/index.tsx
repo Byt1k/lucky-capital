@@ -17,7 +17,6 @@ const ManualTopUpBalancePage = () => {
         try {
             const res = await getLastActivePayment()
             setLastPayment(res)
-            console.log(res)
         } catch (e: any) {
             if (e.status === 404) {
                 setLastPayment(null)

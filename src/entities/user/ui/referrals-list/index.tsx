@@ -61,8 +61,11 @@ export const ReferralsList: React.FC<Props> = ({
                 name: t('common.date'),
                 key: 'date',
                 className: s.dateColumn,
-                render: user =>
-                    ticksToDate(user.createdAtUtc),
+                render: user => (
+                    <span className="whitespace-pre-wrap">
+                        {ticksToDate(user.createdAtUtc, 'datetime')}
+                    </span>
+                ),
             },
             {
                 name: `${t('balances.balance')} Pro`,
@@ -121,6 +124,7 @@ export const ReferralsList: React.FC<Props> = ({
                     className="max-w-[350px]"
                     value={searchTerm}
                     onChange={setSearchTerm}
+                    allowClear
                 />
                 <Select
                     className="max-w-[250px]"
