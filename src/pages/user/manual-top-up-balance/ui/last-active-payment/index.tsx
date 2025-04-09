@@ -50,7 +50,7 @@ export const LastActivePayment: React.FC<Props> = React.memo(
         const decline = () => {
             startTransition(async () => {
                 try {
-                    deletePayment(payment.id)
+                    await deletePayment(payment.id)
                     fetchPayment()
                 } catch {
                     toast.error(t('errors.something-went-wrong'))

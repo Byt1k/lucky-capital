@@ -79,7 +79,11 @@ const AccountsListPage = () => {
                 name: t('common.registration-date'),
                 key: 'register-date',
                 className: s.column,
-                render: user => ticksToDate(user.createdAtUtc),
+                render: user => (
+                    <span className="whitespace-pre-wrap">
+                        {ticksToDate(user.createdAtUtc, 'datetime')}
+                    </span>
+                ),
             },
             {
                 name: `${t('balances.balance')} Pro`,
@@ -151,6 +155,7 @@ const AccountsListPage = () => {
                         className="max-w-[350px]"
                         value={prompt}
                         onChange={setPrompt}
+                        allowClear
                     />
                     <Select
                         className="max-w-[300px]"

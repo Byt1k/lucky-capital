@@ -49,11 +49,11 @@
         <tfoot style="font-size: 12px; font-weight: 500;">
             <tr>
                 <td style="border-top: 1px solid #2972FF1A; padding: 20px 0 40px 20px;">
-                    <p style="margin: 0 0 12px; color: #0E1E46;">${msg("support")}</p>
-                    <a href="tel:+79911231212" style="font-weight: 600; color: #2972FF; display: block; text-decoration: none; margin-bottom: 8px;">
+                    <p style="margin: 0 0 12px; color: #0E1E46; display: none">${msg("support")}</p>
+                    <a href="tel:+79911231212" style="font-weight: 600; color: #2972FF; display: block; text-decoration: none; margin-bottom: 8px; display: none">
                         +7 991 123 12 12
                     </a>
-                    <a href="mailto:LuckyCapital@mail.com" style="font-weight: 600; color: #2972FF; display: block; text-decoration: none;">
+                    <a href="mailto:LuckyCapital@mail.com" style="font-weight: 600; color: #2972FF; display: block; text-decoration: none; display: none">
                         LuckyCapital@mail.com
                     </a>
                 </td>
@@ -65,7 +65,7 @@
                         height="31"
                         style="display: block; margin: 0 0 20px auto"
                     >
-                    <button style="background: none; border: none; display: block; margin-left: auto; max-width: max-content; font-size: 10px; color: #80848E">
+                    <button style="background: none; border: none; display: block; margin-left: auto; max-width: max-content; font-size: 10px; color: #80848E; display: none">
                         ${msg("unsubscribe")}
                     </a>
                 </td>
