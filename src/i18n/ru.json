@@ -276,7 +276,13 @@
         "time-range": "Диапазон времени",
         "percentage-sum": "Общая сумма выплат в %",
         "no-last-payment": "Не удалось получить данные о последнем платеже",
-        "confirm-payment-text": "Пополнение балансов участников по маркетинговому плану {{balance}} на {{percents}}%"
+        "confirm-payment-text": "Пополнение балансов участников по маркетинговому плану {{balance}} на {{percents}}%",
+        "decline-payment": "Отменить ордер",
+        "deleting-payment-title": "Отмена ордера",
+        "deleting-payment-description": "Вы действительно хотите отменить ордер?",
+        "you-sending": "Вы отправляете",
+        "you-receive": "Вы получаете",
+        "payment-qr-code": "QR-код для оплаты"
     },
     "payment-statuses": {
         "Waiting": "Waiting",
