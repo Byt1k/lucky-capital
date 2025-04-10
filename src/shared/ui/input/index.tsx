@@ -66,7 +66,7 @@ const Input: React.FC<Props> = ({
                     <button
                         type="button"
                         className={classNames(s.icon, s.maxValueBtn)}
-                        onClick={() => onChange?.(maxValue.toString())}
+                        onClick={() => onChange?.(typeof maxValue === 'number' ? maxValue.toMoney().toString() : maxValue)}
                     >
                         {t('common.max')}
                     </button>
