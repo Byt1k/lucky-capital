@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PaginationResponse } from '@/kernel/axios-instance'
 import l from 'lodash'
-import { undefined } from 'zod'
 
 export const pageSizesList = [10, 25, 100, 200, 500] as const
 export type PageSize = (typeof pageSizesList)[number]

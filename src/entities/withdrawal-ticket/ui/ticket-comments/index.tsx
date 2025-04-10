@@ -11,16 +11,16 @@ import { useCurrentUser } from '@/entities/user'
 import { dateToTicksUTC } from '@/shared/lib/datetime-converter'
 import { v4 as uuid } from 'uuid'
 import { addTicketComment } from '../../api/add-ticket-comment'
+import { TicketStatus } from '@/shared/ui/ticket-status-tag'
 
 export const TicketComments: React.FC<Props> = ({
     className,
     addCommentToTicketState,
-    ticket: { comments, id: ticketId },
+    ticket: { comments, id: ticketId, status },
 }) => {
     const { t } = useTranslation()
     const { user } = useCurrentUser()
     const [comment, setComment] = useState('')
-
     const [isPending, startTransition] = useTransition()
 
     const [optimisticComments, addOptimisticComment] = useOptimistic(
@@ -56,6 +56,8 @@ export const TicketComments: React.FC<Props> = ({
         })
     }
 
+    const isTicketClosed = ['ClosedByUser', 'Rejected', 'ClosedSuccessfully'].includes(status)
+
     return (
         <ModuleLayout className={className}>
             <h3>{t('common.comments')}</h3>
@@ -72,11 +74,12 @@ export const TicketComments: React.FC<Props> = ({
                         onChange={setComment}
                         maxLength={512}
                         required
+                        disabled={isTicketClosed}
                     />
                     <Button
                         type="submit"
                         className={s.btn}
-                        disabled={isPending}
+                        disabled={isPending || isTicketClosed}
                     >
                         {t('common.send')}
                     </Button>
