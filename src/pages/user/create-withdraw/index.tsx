@@ -76,6 +76,17 @@ const CreateWithdrawPage = () => {
 
     const [paymentsDetails, setPaymentsDetails] = useState<PaymentDetail[]>([])
 
+    const handleAmountChange = (value: string) => {
+        // Only allow integer values by removing any decimal part
+        const integerValue = parseInt(value, 10);
+        changeFormState('amountInUsd', isNaN(integerValue) ? 0 : integerValue);
+    }
+
+    const getIntegerMaxValue = (balance: number) => {
+        // Get only the integer part of the available balance
+        return Math.floor(balance);
+    }
+
     const onSubmit = async (e: FormEvent) => {
         e.preventDefault()
 
@@ -107,6 +118,15 @@ const CreateWithdrawPage = () => {
             setIsPending(false)
         }
     }
+
+    // Calculate the current balance's integer value
+    const availableIntegerBalance = formState.balance 
+        ? getIntegerMaxValue(
+            user.balance[
+                formState.balance.toLowerCase() as keyof UserEntity['balance']
+            ]!
+          ) 
+        : 0;
 
     return (
         <>
@@ -154,24 +174,22 @@ const CreateWithdrawPage = () => {
                         <Input
                             type="number"
                             label={`${t('withdrawals.withdrawals-amount')} (${t('common.min-value', { value: MIN_WITHDRAWAL_AMOUNT }).toLowerCase()})`}
-                            maxValue={
-                                user.balance[
-                                    formState.balance.toLowerCase() as keyof UserEntity['balance']
-                                ]!
-                            }
+                            maxValue={availableIntegerBalance}
                             value={formState.amountInUsd.toString()}
-                            onChange={v => changeFormState('amountInUsd', +v)}
+                            onChange={handleAmountChange}
+                            onKeyDown={(e) => {
+                                // Prevent decimal input by blocking the period/dot key
+                                if (e.key === '.') {
+                                    e.preventDefault();
+                                }
+                            }}
                             errorMessage={stringifyErrors}
                             availableValue={
                                 <>
                                     {t('common.available-amount')}
                                     <span>
                                         ${' '}
-                                        {
-                                            user.balance[
-                                                formState.balance.toLowerCase() as keyof UserEntity['balance']
-                                            ]
-                                        }
+                                        {availableIntegerBalance}
                                     </span>
                                 </>
                             }
@@ -181,10 +199,7 @@ const CreateWithdrawPage = () => {
                             className="max-w-max"
                             disabled={
                                 formState.amountInUsd < MIN_WITHDRAWAL_AMOUNT ||
-                                formState.amountInUsd >
-                                    user.balance[
-                                        formState.balance.toLowerCase() as keyof UserEntity['balance']
-                                    ]! ||
+                                formState.amountInUsd > availableIntegerBalance ||
                                 isPending
                             }
                         >
