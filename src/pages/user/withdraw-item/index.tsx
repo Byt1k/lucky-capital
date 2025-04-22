@@ -16,7 +16,7 @@ import Preloader from '@/shared/ui/preloader'
 const UserWithdrawalsItemPage = () => {
     const { t } = useTranslation()
     const { id } = useParams<{ id: string }>()
-    const { ticket, isPending, addComment } = useWithdrawTicket(id)
+    const { ticket, isPending, addComment, needRefresh } = useWithdrawTicket(id)
 
     if (isPending) {
         return <Preloader />
@@ -43,6 +43,7 @@ const UserWithdrawalsItemPage = () => {
                     <div className={s.column}>
                         <TicketStatusModule
                             ticket={ticket}
+                            refreshTicket={needRefresh}
                             changeTicketStatusAction={
                                 updateWithdrawTicketStatus
                             }

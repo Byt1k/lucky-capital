@@ -43,17 +43,21 @@ const TicketStatusModule: React.FC<Props> = ({
         'common.closedAt': ticket.finishedByUserName ?? undefined,
     }
 
+    // Show the TicketStatusSwitcher for admins or for users with tickets in "Open" status
+    const shouldShowStatusSwitcher = role !== 'lc-user' || ticket.status === 'Open'
+
     return (
         <ModuleLayout className={className}>
             <div className="flex items-center justify-between">
                 <h3>{t('common.ticket-status')}</h3>
 
-                {role !== 'lc-user' ? (
+                {shouldShowStatusSwitcher ? (
                     <TicketStatusSwitcher
                         ticketId={ticket.id}
                         current={ticket.status}
                         action={changeTicketStatusAction}
                         refreshTicket={refreshTicket}
+                        isUserRole={role === 'lc-user'}
                     />
                 ) : (
                     <TicketStatusTag status={ticket.status} />

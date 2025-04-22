@@ -15,6 +15,7 @@ export const TicketStatusSwitcher: React.FC<Props> = ({
     current,
     action,
     refreshTicket,
+    isUserRole = false,
 }) => {
     const { t } = useTranslation()
     const { ref, active, setActive } = useClickOutside()
@@ -25,6 +26,15 @@ export const TicketStatusSwitcher: React.FC<Props> = ({
     const [isConfirm, setIsConfirm] = useState(false)
 
     const options = useMemo((): TicketStatus[] => {
+        // For users, only show ClosedByUser option when ticket is Open
+        if (isUserRole) {
+            if (current === 'Open') {
+                return ['ClosedByUser']
+            }
+            return []
+        }
+
+        // For admins, show different options based on current status
         switch (current) {
             case 'Open':
                 return ['InProgress']
@@ -37,7 +47,7 @@ export const TicketStatusSwitcher: React.FC<Props> = ({
             default:
                 return []
         }
-    }, [current])
+    }, [current, isUserRole])
 
     const [isPending, startTransition] = useTransition()
 
@@ -64,7 +74,7 @@ export const TicketStatusSwitcher: React.FC<Props> = ({
                     onClick={() => setActive(prev => !prev)}
                 >
                     <TicketStatusTag status={current} className={s.tag} />
-                    {svgIcons.dropdownArrow}
+                    {options.length > 0 && svgIcons.dropdownArrow}
                 </div>
                 <div className={s.dropdown}>
                     {options.map(status => (
@@ -119,4 +129,5 @@ interface Props {
     current: TicketStatus
     action: (ticketId: string, status: TicketStatus) => Promise<void>
     refreshTicket?: () => void
+    isUserRole?: boolean
 }

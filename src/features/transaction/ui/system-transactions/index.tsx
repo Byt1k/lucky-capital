@@ -56,7 +56,7 @@ export const SystemTransactions = () => {
                 ),
             },
             {
-                name: t('common.date') + ' (UTC+0)',
+                name: t('common.date'),
                 key: 'date',
                 render: transaction =>
                     ticksToDate(transaction.createdAtUtc, 'datetime'),
