@@ -56,3 +56,49 @@
         color: var(--color-warning-2);
     }
 }
+
+// Global styles that will influence the Ant Design DatePicker
+:global {
+    // Make sure the DatePicker dropdown stays within viewport on mobile
+    .ant-picker-dropdown {
+        @media screen and (max-width: 767px) {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            max-width: 90vw !important;
+            width: 320px !important;
+            
+            // Ensure range picker components stay within screen
+            .ant-picker-panel-container {
+                display: flex;
+                flex-direction: column;
+                width: 100% !important;
+            }
+
+            // Make calendar panels stack instead of side-by-side
+            .ant-picker-panels {
+                flex-direction: column;
+                width: 100% !important;
+            }
+
+            .ant-picker-panel {
+                width: 100% !important;
+            }
+
+            // Increase touch areas for better mobile experience
+            .ant-picker-cell {
+                padding: 5px 0;
+            }
+        }
+    }
+
+    // Fix for issues with manually entered dates
+    .ant-picker-input > input {
+        cursor: pointer;
+        // When focusing input field on mobile touch device
+        &:focus {
+            cursor: text;
+        }
+    }
+}

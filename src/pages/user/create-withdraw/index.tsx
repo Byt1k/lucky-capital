@@ -30,6 +30,7 @@ interface FormState {
 }
 
 const balances: BalanceType[] = ['Income', 'Classic', 'Referral', 'Profit']
+const MIN_WITHDRAWAL_AMOUNT = 30
 
 const CreateWithdrawPage = () => {
     const navigate = useNavigate()
@@ -80,6 +81,11 @@ const CreateWithdrawPage = () => {
 
         if (!formState.paymentDetail) {
             setErrors({ paymentDetail: t('errors.no-payment-details') })
+            return
+        }
+
+        if (formState.amountInUsd < MIN_WITHDRAWAL_AMOUNT) {
+            setErrors({ amountInUsd: t('errors.invalid-min-amount', { min: String(MIN_WITHDRAWAL_AMOUNT) }) })
             return
         }
 
@@ -145,19 +151,9 @@ const CreateWithdrawPage = () => {
 
                 {formState.balance && (
                     <>
-                        {/*<Input*/}
-                        {/*    label={t('withdrawals.available-withdrawal')}*/}
-                        {/*    value={*/}
-                        {/*        user.balance[*/}
-                        {/*            formState.balance.toLowerCase() as keyof UserEntity['balance']*/}
-                        {/*        ]*/}
-                        {/*    }*/}
-                        {/*    onChange={() => {}}*/}
-                        {/*    locked*/}
-                        {/*/>*/}
                         <Input
                             type="number"
-                            label={t('withdrawals.withdrawals-amount')}
+                            label={`${t('withdrawals.withdrawals-amount')} (${t('common.min-value', { value: MIN_WITHDRAWAL_AMOUNT }).toLowerCase()})`}
                             maxValue={
                                 user.balance[
                                     formState.balance.toLowerCase() as keyof UserEntity['balance']
@@ -184,7 +180,7 @@ const CreateWithdrawPage = () => {
                             type="submit"
                             className="max-w-max"
                             disabled={
-                                formState.amountInUsd <= 0 ||
+                                formState.amountInUsd < MIN_WITHDRAWAL_AMOUNT ||
                                 formState.amountInUsd >
                                     user.balance[
                                         formState.balance.toLowerCase() as keyof UserEntity['balance']

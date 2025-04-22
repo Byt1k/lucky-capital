@@ -60,7 +60,7 @@ export const TransactionsHistoryTable: React.FC<Props> = ({
                 ),
             },
             {
-                name: t('common.date'),
+                name: t('common.date') + ' (UTC+0)',
                 key: 'date',
                 className: s.dateColumn,
                 render: ({ createdAtUtc }) =>
