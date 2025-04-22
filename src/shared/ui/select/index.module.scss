@@ -50,6 +50,34 @@
                 transition: all 0.2s ease;
             }
 
+            .searchInputContainer {
+                padding: 12px 12px 0;
+                position: sticky;
+                top: 0;
+                background-color: var(--color-additional-4);
+                z-index: 3;
+            }
+
+            .searchInput {
+                width: 100%;
+                padding: 10px 12px;
+                border-radius: 6px;
+                border: 1px solid var(--color-additional-2);
+                background-color: var(--color-main-1);
+                color: var(--color-additional-3);
+                @include fonts.font-14-medium;
+                
+                &:focus {
+                    outline: none;
+                    border-color: var(--color-main-3);
+                }
+            }
+
+            .optionsList {
+                max-height: 200px;
+                overflow-y: auto;
+            }
+
             .item {
                 padding: 20px 16px;
                 border-radius: 8px;
@@ -60,6 +88,12 @@
                 &.selected {
                     background-color: var(--color-additional-1);
                 }
+            }
+
+            .noResults {
+                padding: 20px 16px;
+                color: var(--color-additional-2);
+                text-align: center;
             }
         }
 

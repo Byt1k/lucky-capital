@@ -3,8 +3,7 @@ import type { SelectOptionType } from '@/shared/ui/select/select'
 import {
     paymentDetailsTypes,
     bankCardCurrencies,
-    cryptoCurrencies,
-    cryptoBlockchains,
+    cryptoCurrencyList,
 } from './domain'
 
 export const usePaymentDetails = () => {
@@ -24,16 +23,9 @@ export const usePaymentDetails = () => {
         }),
     )
 
-    const cryptoCurrenciesOptions = Object.entries(cryptoCurrencies).map(
-        ([key, value]) => ({
-            value: key,
-            label: value,
-        }),
-    )
-
-    const cryptoBlockchainsOptions = Object.entries(cryptoBlockchains).map(
-        ([key, value]) => ({
-            value: key,
+    const cryptoCurrenciesOptions = cryptoCurrencyList.map(
+        (value) => ({
+            value: value,
             label: value,
         }),
     )
@@ -42,6 +34,5 @@ export const usePaymentDetails = () => {
         paymentDetailsOptions,
         bankCardCurrenciesOptions,
         cryptoCurrenciesOptions,
-        cryptoBlockchainsOptions,
     }
 }
