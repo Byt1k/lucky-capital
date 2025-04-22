@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Breadcrumbs from '@/shared/ui/breadcrumbs'
 import { useTranslation } from '@/shared/lib/translations'
 import s from './index.module.scss'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { routes } from '@/kernel/routes'
 import {
     AccountInfo,
@@ -21,6 +21,18 @@ import { usePaginationRequest } from '@/shared/lib/pagination-request'
 import { dateToTicksUTC } from '@/shared/lib/datetime-converter'
 import { useDebounceValue } from '@/shared/lib/debounce-value'
 import Preloader from '@/shared/ui/preloader'
+
+const BackToAccountsLink = () => {
+    const [searchParams] = useSearchParams();
+    const { t } = useTranslation();
+    const returnUrl = searchParams.get('returnUrl');
+    
+    return (
+        <Link to={returnUrl || routes.admin.accounts()}>
+            {t('navigation.accounts')}
+        </Link>
+    );
+};
 
 const AccountsItemPage = () => {
     const { t } = useTranslation()
@@ -75,9 +87,7 @@ const AccountsItemPage = () => {
                 <div>
                     <Breadcrumbs
                         items={[
-                            <Link to={routes.admin.accounts()}>
-                                {t('user.accounts')}
-                            </Link>,
+                            <BackToAccountsLink />,
                             <span>{t('user.account-info')}</span>,
                         ]}
                     />

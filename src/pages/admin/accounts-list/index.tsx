@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState, useEffect } from 'react'
 import Breadcrumbs from '@/shared/ui/breadcrumbs'
 import { useTranslation } from '@/shared/lib/translations'
 import s from './index.module.scss'
@@ -20,20 +20,29 @@ import { routes } from '@/kernel/routes'
 import { useDebounceValue } from '@/shared/lib/debounce-value'
 import Input from '@/shared/ui/input'
 import TableLink from '@/shared/ui/table/table-link'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Button from '@/shared/ui/button'
 import { svgIcons } from '@/shared/lib/svgIcons'
 
 const AccountsListPage = () => {
     const { t } = useTranslation()
     const { user } = useCurrentUser()
-    const [selectedRole, setSelectedRole] = useState<UserRole | undefined>('lc-user')
-    const [isDisabled, setIsDisabled] = useState<boolean | undefined>(false)
+    const [searchParams, setSearchParams] = useSearchParams()
+    const [selectedRole, setSelectedRole] = useState<UserRole | undefined>(searchParams.get('role') as UserRole || 'lc-user')
+    const [isDisabled, setIsDisabled] = useState<boolean | undefined>(searchParams.get('isDisabled') === 'true' || false)
     const {
         value: prompt,
         setValue: setPrompt,
         debounceValue: debouncePrompt,
-    } = useDebounceValue()
+    } = useDebounceValue(searchParams.get('searchTerm') || '')
+
+    useEffect(() => {
+        setSearchParams({
+            role: selectedRole,
+            isDisabled: JSON.stringify(isDisabled),
+            searchTerm: debouncePrompt,
+        })
+    }, [selectedRole, isDisabled, debouncePrompt, setSearchParams])
 
     const {
         list,
@@ -123,12 +132,16 @@ const AccountsListPage = () => {
             {
                 key: 'action',
                 className: s.linkColumn,
-                render: ({ id }) => (
-                    <TableLink to={routes.admin.accountsItem({ id })} />
-                ),
+                render: ({ id }) => {
+                    const returnUrl = encodeURIComponent(
+                        `${routes.admin.accounts()}?${searchParams.toString()}`
+                    );
+                    const accountUrl = `${routes.admin.accountsItem({ id })}?returnUrl=${returnUrl}`;
+                    return <TableLink to={accountUrl} />;
+                },
             },
         ],
-        [t],
+        [t, searchParams],
     )
 
     return (
