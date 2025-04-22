@@ -3,15 +3,14 @@ import Breadcrumbs from '@/shared/ui/breadcrumbs'
 import { useTranslation } from '@/shared/lib/translations'
 import s from './index.module.scss'
 import { routes } from '@/kernel/routes'
-import Select from '@/shared/ui/select/select'
+import { Select, SearchableSelect } from '@/shared/ui/select'
 import Input from '@/shared/ui/input'
 import Button from '@/shared/ui/button'
 import {
     usePaymentDetails,
     PaymentDetailType,
     BankCardCurrency,
-    CryptoCurrency,
-    CryptoBlockchain,
+    CryptoCurrencyType,
     createPaymentDetail,
 } from '@/entities/payment-detail'
 import { createChangeStateHandler } from '@/shared/lib/change-state-handler'
@@ -34,8 +33,7 @@ interface FormState {
     phone: string
     // crypto
     cryptoWalletAddress: string
-    cryptoCurrency: CryptoCurrency
-    cryptoBlockchain: CryptoBlockchain
+    cryptoCurrency: CryptoCurrencyType
 }
 
 const nameSchema = z.string().min(3).max(64)
@@ -47,7 +45,6 @@ const CreatePaymentDetailPage = () => {
         paymentDetailsOptions,
         bankCardCurrenciesOptions,
         cryptoCurrenciesOptions,
-        cryptoBlockchainsOptions,
     } = usePaymentDetails()
 
     const initialState: FormState = useMemo(
@@ -61,8 +58,7 @@ const CreatePaymentDetailPage = () => {
             bankCardholderName: '',
             phone: '',
             cryptoWalletAddress: '',
-            cryptoCurrency: 'Usdt',
-            cryptoBlockchain: 'Trc20',
+            cryptoCurrency: 'UsdtTrc20',
         }),
         [],
     )
@@ -116,7 +112,7 @@ const CreatePaymentDetailPage = () => {
             if (formState.type === 'CryptoAddress') {
                 await createPaymentDetail(formState.type, {
                     name: formState.name,
-                    currency: `${formState.cryptoCurrency}${formState.cryptoBlockchain}`,
+                    currency: formState.cryptoCurrency,
                     details: {
                         CryptoAddress: formState.cryptoWalletAddress,
                     },
@@ -234,26 +230,12 @@ const CreatePaymentDetailPage = () => {
                             }
                             required
                         />
-                        <Select
+                        <SearchableSelect
                             label={t('payment-details.input-currency')}
                             options={cryptoCurrenciesOptions}
                             value={formState.cryptoCurrency}
                             onChange={v =>
-                                changeFormState(
-                                    'cryptoCurrency',
-                                    v as CryptoCurrency,
-                                )
-                            }
-                        />
-                        <Select
-                            label={t('payment-details.input-blockchain')}
-                            options={cryptoBlockchainsOptions}
-                            value={formState.cryptoBlockchain}
-                            onChange={v =>
-                                changeFormState(
-                                    'cryptoBlockchain',
-                                    v as CryptoBlockchain,
-                                )
+                                changeFormState('cryptoCurrency', v as CryptoCurrencyType)
                             }
                             errorMessage={stringifyErrors}
                         />

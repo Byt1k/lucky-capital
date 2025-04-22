@@ -7,7 +7,7 @@ import React, {
 } from 'react'
 import { createChangeStateHandler } from '@/shared/lib/change-state-handler'
 import { useTranslation } from '@/shared/lib/translations'
-import Select from '@/shared/ui/select/select'
+import { Select, SearchableSelect } from '@/shared/ui/select'
 import Button from '@/shared/ui/button'
 import Input from '@/shared/ui/input'
 import s from '../../index.module.scss'
@@ -15,8 +15,7 @@ import { useError } from '@/shared/lib/error'
 import ModuleLayout from '@/shared/ui/module-layout'
 import {
     usePaymentDetails,
-    CryptoBlockchain,
-    CryptoCurrency,
+    CryptoCurrencyType,
 } from '@/entities/payment-detail'
 import {
     PaymentType,
@@ -29,16 +28,14 @@ import Preloader from '@/shared/ui/preloader'
 interface FormState {
     type: PaymentType
     amountToDeposit: string
-    cryptoCurrency: CryptoCurrency
-    cryptoBlockchain: CryptoBlockchain
+    cryptoCurrency: CryptoCurrencyType
 }
 
 export const TopUpBalanceForm: React.FC<Props> = ({
     fetchLastActivePayment,
 }) => {
     const { t } = useTranslation()
-    const { cryptoCurrenciesOptions, cryptoBlockchainsOptions } =
-        usePaymentDetails()
+    const { cryptoCurrenciesOptions } = usePaymentDetails()
 
     const [minDeposits, setMinDeposits] = useState<MinDeposits>()
 
@@ -56,8 +53,7 @@ export const TopUpBalanceForm: React.FC<Props> = ({
     const [formState, setFormState] = useState<FormState>({
         type: 'DepositToPro',
         amountToDeposit: '',
-        cryptoCurrency: 'Usdt',
-        cryptoBlockchain: 'Trc20',
+        cryptoCurrency: 'UsdtTrc20',
     })
     const [isPending, startTransition] = useTransition()
 
@@ -95,7 +91,7 @@ export const TopUpBalanceForm: React.FC<Props> = ({
                 await createPaymentRecord({
                     type: formState.type,
                     amountToDeposit: +formState.amountToDeposit,
-                    payCurrency: `${formState.cryptoCurrency}${formState.cryptoBlockchain}`,
+                    payCurrency: formState.cryptoCurrency,
                 })
 
                 await fetchLastActivePayment()
@@ -142,20 +138,12 @@ export const TopUpBalanceForm: React.FC<Props> = ({
                 isError={checkFieldError('amountToDeposit')}
                 type="number"
             />
-            <Select
+            <SearchableSelect
                 label={t('payment-details.input-currency')}
                 options={cryptoCurrenciesOptions}
                 value={formState.cryptoCurrency}
                 onChange={v =>
-                    changeFormState('cryptoCurrency', v as CryptoCurrency)
-                }
-            />
-            <Select
-                label={t('payment-details.input-blockchain')}
-                options={cryptoBlockchainsOptions}
-                value={formState.cryptoBlockchain}
-                onChange={v =>
-                    changeFormState('cryptoBlockchain', v as CryptoBlockchain)
+                    changeFormState('cryptoCurrency', v as CryptoCurrencyType)
                 }
                 errorMessage={stringifyErrors}
             />
