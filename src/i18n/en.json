@@ -86,6 +86,8 @@
         "no-ticket": "No ticket found",
         "change-status-title": "Change status",
         "change-status-description": "Do you really want to change the status of the ticket to",
+        "close-ticket": "Close Ticket",
+        "close-ticket-confirmation": "Are you sure you want to close this ticket?",
         "amount": "Amount",
         "amount-usd": "Amount in USD",
         "amount-currency": "Amount in currency",

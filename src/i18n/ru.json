@@ -86,6 +86,8 @@
         "no-ticket": "Заявки не найдено",
         "change-status-title": "Смена статуса",
         "change-status-description": "Вы действительно хотите поменять статус заявки на",
+        "close-ticket": "Закрыть заявку",
+        "close-ticket-confirmation": "Вы уверены, что хотите закрыть эту заявку?",
         "amount": "Сумма",
         "amount-usd": "Сумма в USD",
         "amount-currency": "Сумма в валюте",

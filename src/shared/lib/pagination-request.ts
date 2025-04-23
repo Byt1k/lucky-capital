@@ -14,6 +14,8 @@ type PaginationRequestOptions<P> = {
     params?: Omit<Omit<P, 'page'>, 'pageSize'>
     skip?: boolean
     deps?: unknown[]
+    initialPage?: number
+    initialPageSize?: PageSize
 }
 
 export const usePaginationRequest = <T, P extends BaseParams>(
@@ -21,8 +23,8 @@ export const usePaginationRequest = <T, P extends BaseParams>(
     options?: PaginationRequestOptions<P>,
 ) => {
     const [list, setList] = useState<T[]>([])
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(pageSizesList[0])
+    const [page, setPage] = useState(options?.initialPage || 1)
+    const [pageSize, setPageSize] = useState<PageSize>(options?.initialPageSize || pageSizesList[0])
     const [total, setTotal] = useState(0)
     const [isPending, setIsPending] = useState(true)
 

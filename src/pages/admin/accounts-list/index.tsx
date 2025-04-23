@@ -28,6 +28,11 @@ const AccountsListPage = () => {
     const { t } = useTranslation()
     const { user } = useCurrentUser()
     const [searchParams, setSearchParams] = useSearchParams()
+    
+    // Get initial page and page size from URL params or use defaults
+    const initialPage = parseInt(searchParams.get('page') || '1', 10)
+    const initialPageSize = parseInt(searchParams.get('pageSize') || '10', 10) as PageSize
+    
     const [selectedRole, setSelectedRole] = useState<UserRole | undefined>(searchParams.get('role') as UserRole || 'lc-user')
     const [isDisabled, setIsDisabled] = useState<boolean | undefined>(searchParams.get('isDisabled') === 'true' || false)
     const {
@@ -41,8 +46,10 @@ const AccountsListPage = () => {
             role: selectedRole,
             isDisabled: JSON.stringify(isDisabled),
             searchTerm: debouncePrompt,
+            page: currentPage.toString(),
+            pageSize: pageSize.toString(),
         })
-    }, [selectedRole, isDisabled, debouncePrompt, setSearchParams])
+    }, [selectedRole, isDisabled, debouncePrompt, currentPage, pageSize, setSearchParams])
 
     const {
         list,
@@ -58,6 +65,8 @@ const AccountsListPage = () => {
             isDisabled: isDisabled,
             searchTerm: debouncePrompt,
         },
+        initialPage,
+        initialPageSize,
     })
 
     const columns = useMemo(
