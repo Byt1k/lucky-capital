@@ -1,8 +1,8 @@
-import React, { useMemo, useState, useEffect } from 'react'
+import React, { useMemo, useState, useEffect, useRef } from 'react'
 import Breadcrumbs from '@/shared/ui/breadcrumbs'
 import { useTranslation } from '@/shared/lib/translations'
 import s from './index.module.scss'
-import { usePaginationRequest } from '@/shared/lib/pagination-request'
+import { usePaginationRequest, PageSize } from '@/shared/lib/pagination-request'
 import Pagination, { RowsCountSelect } from '@/shared/ui/pagination'
 import ModuleLayout from '@/shared/ui/module-layout'
 import Select from '@/shared/ui/select/select'
@@ -40,8 +40,23 @@ const AccountsListPage = () => {
         setValue: setPrompt,
         debounceValue: debouncePrompt,
     } = useDebounceValue(searchParams.get('searchTerm') || '')
+    
+    // Use refs to track URL updates from different sources
+    const isUpdatingFromPaginationRef = useRef(false);
+    const isUpdatingFromSearchRef = useRef(false);
+    const isUpdatingFromRoleRef = useRef(false);
+    const isUpdatingFromDisabledRef = useRef(false);
 
     useEffect(() => {
+        if (isUpdatingFromPaginationRef.current || isUpdatingFromSearchRef.current || 
+            isUpdatingFromRoleRef.current || isUpdatingFromDisabledRef.current) {
+            isUpdatingFromPaginationRef.current = false;
+            isUpdatingFromSearchRef.current = false;
+            isUpdatingFromRoleRef.current = false;
+            isUpdatingFromDisabledRef.current = false;
+            return;
+        }
+        
         setSearchParams({
             role: selectedRole,
             isDisabled: JSON.stringify(isDisabled),
@@ -49,7 +64,45 @@ const AccountsListPage = () => {
             page: currentPage.toString(),
             pageSize: pageSize.toString(),
         })
-    }, [selectedRole, isDisabled, debouncePrompt, currentPage, pageSize, setSearchParams])
+    }, [selectedRole, isDisabled, debouncePrompt, setSearchParams])
+
+    // Update searchTerm in URL as user types
+    useEffect(() => {
+        isUpdatingFromSearchRef.current = true;
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set('searchTerm', prompt);
+            return newParams;
+        });
+    }, [prompt, setSearchParams]);
+    
+    // Update role filter in URL immediately when changed
+    useEffect(() => {
+        isUpdatingFromRoleRef.current = true;
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            if (selectedRole) {
+                newParams.set('role', selectedRole);
+            } else {
+                newParams.delete('role');
+            }
+            return newParams;
+        });
+    }, [selectedRole, setSearchParams]);
+    
+    // Update isDisabled filter in URL immediately when changed
+    useEffect(() => {
+        isUpdatingFromDisabledRef.current = true;
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            if (isDisabled !== undefined) {
+                newParams.set('isDisabled', JSON.stringify(isDisabled));
+            } else {
+                newParams.delete('isDisabled');
+            }
+            return newParams;
+        });
+    }, [isDisabled, setSearchParams]);
 
     const {
         list,
@@ -68,6 +121,17 @@ const AccountsListPage = () => {
         initialPage,
         initialPageSize,
     })
+    
+    // Handle pagination changes separately to avoid circular updates
+    useEffect(() => {
+        isUpdatingFromPaginationRef.current = true;
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            newParams.set('page', currentPage.toString());
+            newParams.set('pageSize', pageSize.toString());
+            return newParams;
+        });
+    }, [currentPage, pageSize, setSearchParams]);
 
     const columns = useMemo(
         (): TableColumns<UserByList> => [
