@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from '@/shared/lib/translations'
 import ModuleLayout from '@/shared/ui/module-layout'
 import AssociationList, {
@@ -13,6 +13,8 @@ import { TicketStatus, TicketStatusTag } from '@/shared/ui/ticket-status-tag'
 import { Link } from 'react-router-dom'
 import { routes } from '@/kernel/routes'
 import s from './index.module.scss'
+import Button from '@/shared/ui/button'
+import Popup from '@/shared/ui/popup'
 
 const TicketStatusModule: React.FC<Props> = ({
     className,
@@ -24,6 +26,23 @@ const TicketStatusModule: React.FC<Props> = ({
     const {
         user: { role },
     } = useCurrentUser()
+    
+    // State for the confirmation dialog
+    const [isCloseDialogOpen, setIsCloseDialogOpen] = useState(false)
+    const [isClosingPending, setIsClosingPending] = useState(false)
+
+    const handleCloseTicket = async () => {
+        setIsClosingPending(true)
+        try {
+            await changeTicketStatusAction(ticket.id, 'ClosedByUser')
+            refreshTicket?.()
+            setIsCloseDialogOpen(false)
+        } catch (error) {
+            console.error('Error closing ticket:', error)
+        } finally {
+            setIsClosingPending(false)
+        }
+    }
 
     const items: AssociationListType<'common'> = {
         'common.createdBy':
@@ -43,24 +62,57 @@ const TicketStatusModule: React.FC<Props> = ({
         'common.closedAt': ticket.finishedByUserName ?? undefined,
     }
 
-    // Show the TicketStatusSwitcher for admins or for users with tickets in "Open" status
-    const shouldShowStatusSwitcher = role !== 'lc-user' || ticket.status === 'Open'
+    const isUserWithOpenTicket = role === 'lc-user' && ticket.status === 'Open'
 
     return (
         <ModuleLayout className={className}>
             <div className="flex items-center justify-between">
                 <h3>{t('common.ticket-status')}</h3>
 
-                {shouldShowStatusSwitcher ? (
+                {role === 'lc-user' ? (
+                    <>
+                        {isUserWithOpenTicket && (
+                            <Button 
+                                variant="secondary" 
+                                onClick={() => setIsCloseDialogOpen(true)}
+                                className="mr-3"
+                            >
+                                {t('common.close-ticket')}
+                            </Button>
+                        )}
+                        <TicketStatusTag status={ticket.status} />
+                        
+                        <Popup
+                            active={isCloseDialogOpen}
+                            setActive={setIsCloseDialogOpen}
+                            title={t('common.close-ticket')}
+                            content={t('common.close-ticket-confirmation')}
+                            actions={
+                                <div className="flex gap-3">
+                                    <Button 
+                                        onClick={handleCloseTicket}
+                                        disabled={isClosingPending}
+                                    >
+                                        {t('common.yes')}
+                                    </Button>
+                                    <Button
+                                        variant="secondary"
+                                        onClick={() => setIsCloseDialogOpen(false)}
+                                    >
+                                        {t('common.no')}
+                                    </Button>
+                                </div>
+                            }
+                        />
+                    </>
+                ) : (
                     <TicketStatusSwitcher
                         ticketId={ticket.id}
                         current={ticket.status}
                         action={changeTicketStatusAction}
                         refreshTicket={refreshTicket}
-                        isUserRole={role === 'lc-user'}
+                        isUserRole={false}
                     />
-                ) : (
-                    <TicketStatusTag status={ticket.status} />
                 )}
             </div>
             <AssociationList items={items} />

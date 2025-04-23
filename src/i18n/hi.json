@@ -86,6 +86,8 @@
         "no-ticket": "कोई अनुरोध नहीं मिला",
         "change-status-title": "स्थिति बदलें",
         "change-status-description": "क्या आप वाकई अनुरोध की स्थिति बदलना चाहते हैं",
+        "close-ticket": "अनुरोध बंद करें",
+        "close-ticket-confirmation": "क्या आप सुनिश्चित हैं कि आप यह अनुरोध बंद करना चाहते हैं?",
         "amount": "राशि",
         "amount-usd": "USD में राशि",
         "amount-currency": "मुद्रा में राशि",

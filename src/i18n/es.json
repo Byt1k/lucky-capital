@@ -86,6 +86,8 @@
         "no-ticket": "No se encontraron solicitudes",
         "change-status-title": "Cambio de estado",
         "change-status-description": "¿Está seguro de que desea cambiar el estado de la solicitud a",
+        "close-ticket": "Cerrar solicitud",
+        "close-ticket-confirmation": "¿Está seguro de que desea cerrar esta solicitud?",
         "amount": "Monto",
         "amount-usd": "Monto en USD",
         "amount-currency": "Monto en moneda",
