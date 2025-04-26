@@ -16,7 +16,7 @@ export const FinanceTermsContentEs = () => {
                                     Acreditación diaria de ingresos sobre el
                                     saldo del depósito.
                                 </li>
-                                <li>Depósito mínimo — 200 USD.</li>
+                                <li>Depósito mínimo — 50 USD.</li>
                                 <li>
                                     Retiros disponibles en cualquier momento,
                                     las solicitudes se procesan en un plazo de

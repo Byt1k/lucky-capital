@@ -15,7 +15,7 @@ export const FinanceTermsContentEn = () => {
                                 <li>
                                     Daily income accrual on the deposit balance.
                                 </li>
-                                <li>Minimum deposit amount — 200 USD.</li>
+                                <li>Minimum deposit amount — 50 USD.</li>
                                 <li>
                                     Withdrawals are available at any time,
                                     requests are processed within 48 hours.
