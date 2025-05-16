@@ -34,7 +34,7 @@ export const MyAccountInfo: React.FC<Props> = ({ className }) => {
             {user?.role === 'lc-user' && (
                 <div className={s.actions}>
                     <a
-                        href={routes.external.tgPrivateGroup()}
+                        href={routes.external.tgChannel()}
                         target="_blank"
                         rel="noreferrer"
                     >
