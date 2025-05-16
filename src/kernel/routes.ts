@@ -42,7 +42,7 @@ export const routes = {
         tgPrivateGroup: () => 'https://t.me/+U-cMpuigbZQ2MmVi',
         education: () => 'https://t.me/+cDnxUwePdntlZTgy',
         tradingSignals: () => 'https://t.me/+MZNbIdw6AeZlMGJi',
-        tgChannel: () => 'https://t.me/luckycapital_offcial',
+        tgChannel: () => 'https://t.me/luckycapital_official',
         instagram: () => 'https://www.instagram.com/mr.lucky_andrey/',
         tikTok: () =>
             'https://www.tiktok.com/@andrey_4151?_t=ZN-8uphenDzEhi&_r=1',
